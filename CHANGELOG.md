@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/Huskydude422/morphe-patches/compare/v1.1.0...v1.1.1) (2026-11-28)
+
+### 🐛 Bug Fixes
+
+* unlock all characters on existing saves ([d5cee32](https://github.com/Huskydude422/morphe-patches/commit/d5cee32b6ba64017ce89ae61cd2968254f948359))
+
 ## [1.1.0](https://github.com/Huskydude422/morphe-patches/compare/v1.0.0...v1.1.0) (2026-11-28)
 
 ### ✨ New Features
