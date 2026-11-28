@@ -1,3 +1,9 @@
+## [1.1.3](https://github.com/Huskydude422/morphe-patches/compare/v1.1.2...v1.1.3) (2026-11-28)
+
+### 🐛 Bug Fixes
+
+* run one release at a time ([73e1848](https://github.com/Huskydude422/morphe-patches/commit/73e18485512ebd9638ae0017b829bf199041979b))
+
 ## [1.1.2](https://github.com/Huskydude422/morphe-patches/compare/v1.1.1...v1.1.2) (2026-11-28)
 
 ### 🐛 Bug Fixes
