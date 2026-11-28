@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Huskydude422/morphe-patches/compare/v1.0.0...v1.1.0) (2026-11-28)
+
+### ✨ New Features
+
+* unlock all characters ([b843a63](https://github.com/Huskydude422/morphe-patches/commit/b843a63e4ffa053e297433e59700e5d2aed2db1b))
+
 ## 1.0.0 (2026-11-28)
 
 ### 🐛 Bug Fixes

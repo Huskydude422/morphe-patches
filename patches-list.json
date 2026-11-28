@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "Age Of War 2 Remove Ads",
@@ -768,6 +768,15 @@
           "values": null
         },
         {
+          "key": "showInCharacterScreen",
+          "title": "Show in the character screen",
+          "description": "List the backported characters in the character screen permanently. Otherwise they only appear once owned, like this version's limited characters.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
           "key": "newOutfits",
           "title": "Also add new outfits (experimental)",
           "description": "Also add outfits that the donor has for characters this version already has. Their shared character bundle comes from this version, so some new outfits may render incompletely.",
@@ -874,6 +883,34 @@
           "targets": [
             {
               "version": "3.72.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers Unlock All Characters",
+      "description": "Owns every character and outfit from the start, including backported ones. Meant for this offline build. If a profile created before patching doesn't get them, clear the app's data once.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
