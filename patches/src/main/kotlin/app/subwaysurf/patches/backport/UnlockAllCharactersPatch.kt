@@ -1,75 +1,101 @@
 package app.subwaysurf.patches.backport
 
 import app.morphe.patcher.patch.rawResourcePatch
+import app.subwaysurf.patches.shared.NativeSite
+import app.subwaysurf.patches.shared.applyNativeSites
 import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 
 /**
- * Every character and outfit becomes owned, using the game's own starting-characters mechanism:
- * CharactersInventoryInitializer adds each entry of characters.json defaultCharacters.startingCharacters
- * that the profile doesn't have (CharacterOutfitIdentifier.FromID accepts "id" and "id.outfit", and
- * CharactersInventoryModel.AddCharacter skips outfits already owned).
+ * Every character, outfit, hoverboard, board upgrade, profile portrait, frame and background becomes owned,
+ * using the game's own starting-items lists in the gamedata:
+ *  - characters.json   defaultCharacters.startingCharacters ("id" / "id.outfit")
+ *  - boards.json       defaultBoards.startingBoards ("id" / "id.upgrade")
+ *  - playerprofile.json defaultProfileItems.startingPortraits / startingFrames / startingBackgrounds
  *
- * That initializer only runs for a new profile, and CharacterInventoryEnsureInitialDataSanitizer, which runs
- * when a profile is loaded, returns early when the inventory isn't empty (`if (characters.Count != 0) return`).
- * The patch drops that early return in the arm64 libil2cpp.so, so an existing profile is topped up with the
- * whole list on every load as well.
+ * The initializers that read those lists only run for a new profile, so three edits in the arm64 libil2cpp.so
+ * make existing saves pick them up on every load as well (re-adding something owned is a no-op):
+ *  - CharacterInventoryEnsureInitialDataSanitizer: drop `if (owned.Count != 0) return`.
+ *  - BoardInventoryEnsureInitialDataSanitizer: jump to BoardsInventoryInitializer.Initialize (same arguments),
+ *    which parses "id.upgrade" (the sanitizer passes every entry as a plain board id).
+ *  - BoardsInventoryInitializer.Initialize: only pick a board when none is selected, so loading a save keeps
+ *    the selected board.
+ * Profile items need no code change: their sanitizer already adds every starting item on each load.
  *
- * The gamedata part runs in finalize, after "Backport Characters", so backported characters are included too.
+ * The gamedata part runs in finalize, after the backport patches, so backported items are included too.
  */
-
-/** CharacterInventoryEnsureInitialDataSanitizer.Sanitize in 3.42.2, ending with `cbnz w0, <return>`. */
-private val SANITIZER_EARLY_RETURN = byteArrayOf(
-    0x40, 0x06, 0x00, 0xB4.toByte(), 0x48, 0xFA.toByte(), 0x00, 0xD0.toByte(),
-    0x08, 0xDD.toByte(), 0x45, 0xF9.toByte(), 0x94.toByte(), 0x22, 0x40, 0xF9.toByte(),
-    0x01, 0x01, 0x40, 0xF9.toByte(), 0x7E, 0x2F, 0x20, 0x94.toByte(),
-    0xA0.toByte(), 0x04, 0x00, 0x35,
+private val SITES = linkedMapOf(
+    "3.42.2" to listOf(
+        NativeSite("CharacterInventoryEnsureInitialDataSanitizer.Sanitize: no early return", "400600b448fa00d008dd45f9942240f9010140f97e2f2094a0040035", 24, "1f2003d5"),
+        NativeSite("BoardInventoryEnsureInitialDataSanitizer.Sanitize -> BoardsInventoryInitializer.Initialize", "fe5fbda9f65701a9f44f02a9351101b0", 0, "feeafe17"),
+        NativeSite("BoardsInventoryInitializer.Initialize: keep the selected board", "730100b4e00313aae1031faa6e9b0094601e00f9", 0, "681e40f9880000b5e00313aa6e9b0094601e00f9"),
+    ),
 )
-private val NOP = byteArrayOf(0x1F, 0x20, 0x03, 0xD5.toByte())
+
 @Suppress("unused")
 val subwayUnlockAllCharactersPatch = rawResourcePatch(
-    name = "Subway Surfers Unlock All Characters",
-    description = "Owns every character and outfit, including backported ones, on new and existing saves. " +
-        "Meant for this offline build.",
+    name = "Subway Surfers Unlock All Items",
+    description = "Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including " +
+        "backported ones, on new and existing saves. Meant for this offline build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_SUBWAYSURF_3_42_2)
     dependsOn(subwayBuiltinGamedataOnlyPatch)
 
     execute {
-        val lib = get("lib/arm64-v8a/libil2cpp.so", true)
-        val bytes = lib.readBytes()
-        var at = -1
-        var count = 0
-        var i = 0
-        while (i <= bytes.size - SANITIZER_EARLY_RETURN.size) {
-            var match = true
-            for (j in SANITIZER_EARLY_RETURN.indices) if (bytes[i + j] != SANITIZER_EARLY_RETURN[j]) { match = false; break }
-            if (match) { at = i; count++ }
-            i++
-        }
-        require(count == 1) { "CharacterInventoryEnsureInitialDataSanitizer.Sanitize not found ($count matches)" }
-        NOP.copyInto(bytes, at + SANITIZER_EARLY_RETURN.size - NOP.size)
-        lib.writeBytes(bytes)
+        applyNativeSites(get("lib/arm64-v8a/libil2cpp.so", true), SITES)
     }
 
     finalize {
         val game = TowerGamedata(PatchedApkFiles { path -> get(path, true) })
-        val file = game.read("characters")
-        val characters = file.getAsJsonObject("characters")
-        val defaults = file.getAsJsonObject("defaultCharacters")
-        val starting = defaults.getAsJsonArray("startingCharacters") ?: JsonArray().also { defaults.add("startingCharacters", it) }
 
-        val present = starting.map { it.asString }.toMutableSet()
-        var added = 0
-        for ((id, value) in characters.entrySet()) {
-            for (outfit in value.asJsonObject.getAsJsonArray("outfits")) {
-                val outfitId = outfit.asJsonObject.get("id").asString
-                val ref = if (outfitId == "default") id else "$id.$outfitId"
-                if (present.add(ref)) { starting.add(ref); added++ }
-            }
+        val characters = game.read("characters")
+        val c = addAll(characters, "defaultCharacters", "startingCharacters", characters.getAsJsonObject("characters"), "outfits", "default")
+        game.write("characters", characters)
+
+        val boards = game.read("boards")
+        val b = addAll(boards, "defaultBoards", "startingBoards", boards.getAsJsonObject("boards"), "upgrades", null)
+        game.write("boards", boards)
+
+        val profile = game.read("playerprofile")
+        var p = 0
+        for ((kind, list) in listOf(
+            "profilePortraits" to "startingPortraits",
+            "profileFrames" to "startingFrames",
+            "profileBackgrounds" to "startingBackgrounds",
+        )) {
+            val items = profile.getAsJsonObject(kind) ?: continue
+            val starting = startingList(profile, "defaultProfileItems", list)
+            val present = starting.map { it.asString }.toMutableSet()
+            for (id in items.keySet()) if (present.add(id)) { starting.add(id); p++ }
         }
-        game.write("characters", file)
+        game.write("playerprofile", profile)
+
         game.save()
-        println("[unlock] ${characters.size()} characters, $added outfits added to the starting set")
+        println("[unlock] added to the starting items: $c characters/outfits, $b boards/upgrades, $p profile items")
     }
+}
+
+private fun startingList(file: JsonObject, defaults: String, list: String): JsonArray {
+    val d = file.getAsJsonObject(defaults) ?: JsonObject().also { file.add(defaults, it) }
+    return d.getAsJsonArray(list) ?: JsonArray().also { d.add(list, it) }
+}
+
+/**
+ * Adds "<id>" for every entry of [entries] and "<id>.<variant>" for each of its [variants] (outfits or upgrades)
+ * to the starting list. A variant whose id is [defaultVariant] is the plain "<id>". Returns how many were added.
+ */
+private fun addAll(file: JsonObject, defaults: String, list: String, entries: JsonObject, variants: String, defaultVariant: String?): Int {
+    val starting = startingList(file, defaults, list)
+    val present = starting.map { it.asString }.toMutableSet()
+    var added = 0
+    for ((id, value) in entries.entrySet()) {
+        if (present.add(id)) { starting.add(id); added++ }
+        for (v in value.asJsonObject.getAsJsonArray(variants) ?: JsonArray()) {
+            val variant = v.asJsonObject.get("id").asString
+            if (variant == defaultVariant) continue
+            if (present.add("$id.$variant")) { starting.add("$id.$variant"); added++ }
+        }
+    }
+    return added
 }

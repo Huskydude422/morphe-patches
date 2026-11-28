@@ -39,10 +39,13 @@ internal class TowerGamedata(private val files: ApkFiles, private val root: Stri
 
     private val objects: JsonObject get() = manifest.getAsJsonObject("objects")
 
-    fun has(name: String) = objects.has(name)
+    /** Object names are matched ignoring case ("playerprofile" finds "playerProfile"). */
+    private fun key(name: String) = if (objects.has(name)) name else objects.keySet().firstOrNull { it.equals(name, true) } ?: name
+
+    fun has(name: String) = objects.has(key(name))
 
     private fun pathOf(name: String): String {
-        val filename = objects.getAsJsonObject(name)?.get("filename")?.asString
+        val filename = objects.getAsJsonObject(key(name))?.get("filename")?.asString
             ?: error("Gamedata object '$name' is not in $manifestPath")
         val exact = "$root/gamedata/$filename"
         return if (files.exists(exact)) exact else "$root/gamedata/${filename.lowercase()}"
@@ -57,7 +60,7 @@ internal class TowerGamedata(private val files: ApkFiles, private val root: Stri
     fun write(name: String, value: JsonObject) {
         val plain = compact.toJson(value).encodeToByteArray()
         files.write(pathOf(name), seal(plain))
-        objects.getAsJsonObject(name).addProperty("key", TowerCrypto.sha1Hex(plain))
+        objects.getAsJsonObject(key(name)).addProperty("key", TowerCrypto.sha1Hex(plain))
         dirty = true
     }
 

@@ -35,12 +35,7 @@ internal class CharacterBackporter(
         val skipped: List<String> = emptyList(),
     )
 
-    private lateinit var tCat: AddressablesCatalog
-    private lateinit var dCat: AddressablesCatalog
-    private val imported = HashMap<Int, Int>()
-    private val forcedBundles = HashSet<Int>()
-    private var copied = 0
-    private var remote = 0
+    private lateinit var importer: AddressablesImporter
 
     fun run(requested: List<String>): Result {
         val tGame = TowerGamedata(target)
@@ -61,10 +56,10 @@ internal class CharacterBackporter(
             }
         }
 
-        tCat = AddressablesCatalog(target.read(CATALOG) ?: error("$CATALOG not found"))
-        originalEntryCount = tCat.entries.size
-        dCat = AddressablesCatalog(donor.read(CATALOG) ?: error("The donor has no $CATALOG (catalog.bin donors are not supported)"))
-        indexDonor()
+        importer = AddressablesImporter(target, donor, log, remoteBundles)
+        characterBundles = importer.dCat.let { d ->
+            importer.bundlesWhere { CHARACTER_BUNDLE.matches(it) }.map { it to CHARACTER_BUNDLE.find(d.fileName(it))!!.groupValues[1] }
+        }
 
         // Decide what to add before changing anything, so a character with missing bundles is skipped whole.
         val newCharacters = mutableListOf<String>()
@@ -151,29 +146,22 @@ internal class CharacterBackporter(
         // Addressables content.
         val replacedPrefixes = outfitAdds.keys.map { it.lowercase() + "_" }
         val prefixes = newCharacters.map { it.lowercase() + "_" } + replacedPrefixes
-        forcedBundles += bundlesFor(prefixes)
+        val forced = bundlesFor(prefixes)
         val replacedBundles = bundlesFor(replacedPrefixes)
-        log("Donor bundles for the selection: ${forcedBundles.size} (${replacedBundles.size} replacing this version's)")
+        log("Donor bundles for the selection: ${forced.size} (${replacedBundles.size} replacing this version's)")
+        val assets = importer.import(forced, replacedBundles)
+        log("Imported $assets addressable assets")
 
-        val assets = forcedBundles.flatMap { dependents[it].orEmpty() }.toSortedSet()
-        assets.forEach { a ->
-            importEntry(a, attachKeys = true, replace = dCat.dependencies(a).any { it in replacedBundles })
-        }
-        // Bundles nothing points at still get their filename key so they can be found.
-        forcedBundles.toList().forEach { importEntry(it, attachKeys = true) }
-        log("Imported ${assets.size} addressable assets")
-
-        if (updateLocalization) replaceLocalization()
+        if (updateLocalization) importer.replaceLocalization()
 
         // Write everything back.
         tGame.write("characters", tCharsFile)
         tGame.write("products", tProductsFile)
         if (tShopFile != null) tGame.write("shop", tShopFile)
         tGame.save()
-        target.write(CATALOG, tCat.toBytes())
-        pinLocalCatalog()
-        log("Copied $copied bundles into the APK, $remote left to download from SYBO's CDN")
-        return Result(newCharacters, newOutfits, copied, remote, skipped)
+        importer.save()
+        log("Copied ${importer.copied} bundles into the APK, ${importer.remote} left to download from SYBO's CDN")
+        return Result(newCharacters, newOutfits, importer.copied, importer.remote, skipped)
     }
 
     private val skipped = mutableListOf<String>()
@@ -182,54 +170,14 @@ internal class CharacterBackporter(
         log("Skipping $what: the donor lacks ${missing.size} built-in bundle(s), e.g. ${missing.first()}")
     }
 
-    /** Donor character bundles, by the part of their name after "_assets_", and asset entries by bundle. */
-    private val characterBundles = ArrayList<Pair<Int, String>>()
-    private val dependents = HashMap<Int, MutableList<Int>>()
-
-    private fun indexDonor() {
-        for (e in dCat.entries.indices) {
-            if (dCat.isBundle(e)) {
-                CHARACTER_BUNDLE.find(dCat.fileName(e))?.let { characterBundles += e to it.groupValues[1] }
-            } else {
-                dCat.dependencies(e).forEach { dependents.getOrPut(it) { mutableListOf() } += e }
-            }
-        }
-    }
+    /** Donor character bundles, by the part of their name after "_assets_". */
+    private var characterBundles: List<Pair<Int, String>> = emptyList()
 
     private fun bundlesFor(prefixes: List<String>): Set<Int> =
         characterBundles.filter { (_, rest) -> prefixes.any { rest.startsWith(it) } }.mapTo(HashSet()) { it.first }
 
     /** Built-in donor bundles the selection would need that can be found neither in the donor nor in the target. */
-    private fun missingBundlesFor(prefixes: List<String>): Set<String> {
-        val forced = bundlesFor(prefixes)
-        val needed = HashSet<Int>(forced)
-        for (b in forced) dependents[b]?.forEach { a -> needed += dCat.dependencies(a) }
-        return needed.filter { b -> needsImport(b, b in forced) && !bundleAvailable(b) }.mapTo(LinkedHashSet()) { dCat.fileName(it) }
-    }
-
-    /** Whether a donor bundle has to be copied (false when the target already has it or an equivalent shared one). */
-    private fun needsImport(e: Int, forced: Boolean): Boolean {
-        if (tCat.bundleByFileName(dCat.fileName(e)) != null) return false
-        if (!forced) dCat.bundleOptions(e)?.get("m_BundleName")?.asString?.let { if (tCat.bundleByName(it) != null) return false }
-        return true
-    }
-
-    private fun bundleAvailable(e: Int): Boolean {
-        val id = dCat.internalId(e)
-        if (!id.startsWith(AddressablesCatalog.RUNTIME_PATH)) return true // remote: downloads at runtime
-        return locateBuiltin(e) != null
-    }
-
-    /** The donor path of a built-in bundle: its path under the runtime folder, else any donor file of that name. */
-    private fun locateBuiltin(e: Int): String? {
-        val relative = dCat.internalId(e).removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
-        val direct = "assets/aa/$relative"
-        if (donor.exists(direct)) return direct
-        val options = dCat.bundleOptions(e)
-        findCachedBundle(dCat.fileName(e), options?.get("m_BundleName")?.asString, options?.get("m_Hash")?.asString)
-            ?.let { return CACHED + it.path }
-        return donor.findByName(dCat.fileName(e))
-    }
+    private fun missingBundlesFor(prefixes: List<String>): Set<String> = importer.missingFor(bundlesFor(prefixes))
 
     private fun missingOutfits(t: JsonObject, d: JsonObject, id: String): List<JsonObject> {
         val have = t.getAsJsonObject(id)?.getAsJsonArray("outfits")?.map { it.asJsonObject.get("id").asString }?.toSet()
@@ -237,144 +185,7 @@ internal class CharacterBackporter(
         return d.getAsJsonObject(id).getAsJsonArray("outfits").map { it.asJsonObject }.filter { it.get("id").asString !in have }
     }
 
-    /** Copies a donor entry (and, for assets, the bundles it depends on) into the target. Returns its target index. */
-    /**
-     * Copies a donor entry (and, for assets, the bundles it depends on) into the target. Returns its target index.
-     * With [replace], the asset's addresses stop pointing at this version's entries and point at the donor's.
-     */
-    private fun importEntry(e: Int, attachKeys: Boolean, replace: Boolean = false): Int {
-        imported[e]?.let { return it }
-        val result = if (dCat.isBundle(e)) importBundle(e) else importAsset(e)
-        imported[e] = result
-        if (attachKeys && !dCat.isBundle(e)) {
-            for (k in dCat.keysOf(e)) {
-                val tk = tCat.addKey(dCat.keys[k])
-                if (replace) tCat.buckets[tk].removeAll { it < originalEntryCount }
-                if (result !in tCat.buckets[tk]) tCat.buckets[tk].add(result)
-            }
-        }
-        return result
-    }
-
-    private var originalEntryCount = 0
-
-    private fun importAsset(e: Int): Int {
-        val src = dCat.entries[e]
-        val deps = dCat.dependencies(e).map { importEntry(it, attachKeys = false) }
-        val depKey = if (deps.isEmpty()) -1 else tCat.addDependencyKey(deps)
-        val extra = dCat.extraRaw(e)?.let { tCat.addExtra(it) } ?: -1
-        val primary = tCat.addKey(dCat.keys[src[5]])
-        return tCat.addEntry(
-            dCat.internalId(e), tCat.providerIndex(dCat.provider(e)), depKey, src[3], extra, primary,
-            tCat.resourceTypeIndex(dCat.resourceType(e)),
-        )
-    }
-
-    private fun importBundle(e: Int): Int {
-        val options = dCat.bundleOptions(e)
-        val bundleName = options?.get("m_BundleName")?.asString
-        val file = dCat.fileName(e)
-        tCat.bundleByFileName(file)?.let { return it }
-        if (e !in forcedBundles && bundleName != null) {
-            // A shared bundle (shaders, monoscripts, common animations). Two bundles with the same internal
-            // name cannot be loaded at once, so the donor's assets must use the target's copy.
-            tCat.bundleByName(bundleName)?.let { return it }
-        }
-        val src = dCat.entries[e]
-        val donorId = dCat.internalId(e)
-        val localPath = "assets/aa/Android/$file"
-        val internalId: String = when {
-            donorId.startsWith(AddressablesCatalog.RUNTIME_PATH) -> {
-                val source = locateBuiltin(e) ?: error("Donor bundle $file is missing")
-                val bytes = if (source.startsWith(CACHED)) File(source.removePrefix(CACHED)).readBytes()
-                else donor.read(source) ?: error("Donor bundle $source is missing")
-                // Keep the bundle's place under the runtime folder (3.72.0 uses Android/<version>/...).
-                val relative = donorId.removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
-                target.write("assets/aa/$relative", bytes); copied++
-                donorId
-            }
-            else -> {
-                val cached = findCachedBundle(file, bundleName, options?.get("m_Hash")?.asString)
-                if (cached != null) {
-                    target.write(localPath, cached.readBytes()); copied++
-                    "${AddressablesCatalog.RUNTIME_PATH}/Android/$file"
-                } else {
-                    remote++
-                    donorId
-                }
-            }
-        }
-        val extra = dCat.extraRaw(e)?.let { tCat.addExtra(it) } ?: -1
-        val primary = tCat.addKey(AddressablesCatalog.Key.ascii(file))
-        val idx = tCat.addEntry(
-            internalId, tCat.providerIndex(dCat.provider(e)), -1, src[3], extra, primary,
-            tCat.resourceTypeIndex(dCat.resourceType(e)),
-        )
-        tCat.buckets[primary].add(idx)
-        return idx
-    }
-
-    private fun findCachedBundle(file: String, bundleName: String?, hash: String?): File? {
-        val dir = remoteBundles ?: return null
-        val candidates = buildList {
-            add(File(dir, file))
-            if (bundleName != null && hash != null) {
-                add(File(dir, "$bundleName/$hash/__data"))
-                add(File(dir, "Shared/$bundleName/$hash/__data"))
-            }
-        }
-        return candidates.firstOrNull { it.isFile }
-    }
-
-    /** Points the target's localization_strings_* addresses at the donor's tables, so new names resolve. */
-    private fun replaceLocalization() {
-        var replaced = 0
-        for (k in dCat.keys.indices) {
-            val text = dCat.keys[k].text ?: continue
-            if (!text.startsWith("localization_strings_")) continue
-            val tk = tCat.keyOf(text) ?: continue
-            val donorEntries = dCat.buckets[k].filter { !dCat.isBundle(it) }
-            if (donorEntries.isEmpty()) continue
-            val own = donorEntries.flatMap { dCat.dependencies(it) }.filter { dCat.fileName(it).startsWith("sybo.localization-") }
-            val deps = donorEntries.flatMap { dCat.dependencies(it) }
-            if (deps.any { needsImport(it, it in own) && !bundleAvailable(it) }) {
-                log("Keeping this version's $text: the donor's bundle is missing")
-                continue
-            }
-            forcedBundles += own
-            val newEntries = donorEntries.map { importEntry(it, attachKeys = false) }
-            tCat.buckets[tk].clear()
-            tCat.buckets[tk].addAll(newEntries)
-            replaced++
-        }
-        log("Localization tables taken from the donor: $replaced")
-    }
-
-    /**
-     * The main catalog location depends on the remote catalog hash, so Addressables would replace this
-     * catalog with SYBO's remote one whenever that hash changes. Dropping the dependency keeps the
-     * patched catalog in use. Remote bundles (sybo://...) still download as before.
-     */
-    private fun pinLocalCatalog() {
-        val bytes = target.read(SETTINGS) ?: return
-        val settings = com.google.gson.JsonParser.parseString(bytes.decodeToString()).asJsonObject
-        var changed = false
-        for (loc in settings.getAsJsonArray("m_CatalogLocations")) {
-            val o = loc.asJsonObject
-            if (o.getAsJsonArray("m_Keys")?.any { it.asString == "AddressablesMainContentCatalog" } == true &&
-                (o.getAsJsonArray("m_Dependencies")?.size() ?: 0) > 0
-            ) {
-                o.add("m_Dependencies", JsonArray())
-                changed = true
-            }
-        }
-        if (changed) target.write(SETTINGS, com.google.gson.GsonBuilder().serializeNulls().disableHtmlEscaping().create().toJson(settings).encodeToByteArray())
-    }
-
     companion object {
-        const val CATALOG = "assets/aa/catalog.json"
-        const val SETTINGS = "assets/aa/settings.json"
-        private const val CACHED = "file:"
         private val CHARACTER_BUNDLE = Regex("^(?:characters|characterpreviews|characterposes)-(?:builtin|remote)_assets_(.+)$")
     }
 }
