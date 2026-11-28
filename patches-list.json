@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.59.1",
+  "version": "1.0.0",
   "patches": [
     {
       "name": "Age Of War 2 Remove Ads",
@@ -694,6 +694,106 @@
           "targets": [
             {
               "version": "2.7.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers Backport Characters",
+      "description": "Adds characters from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "donorApk",
+          "title": "Donor APK",
+          "description": "Path to a newer Subway Surfers APK (.apk, or a split bundle .apks/.xapk/.apkm, or an extracted APK folder) to take the characters from.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "characters",
+          "title": "Characters",
+          "description": "Comma-separated character ids from the donor's characters.json (for example \"lorcan,ace\"), or \"all\" for every character this version does not have.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "all",
+          "values": null
+        },
+        {
+          "key": "remoteBundlesDir",
+          "title": "Downloaded bundles folder",
+          "description": "Optional. Folder of the donor's remote bundles, either as .bundle files or as a UnityCache \"Shared\" folder copied from a device running the newer version. Bundles found there are put inside the APK; the rest are downloaded from SYBO's CDN at runtime.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "updateLocalization",
+          "title": "Use the donor's text",
+          "description": "Use the donor's localization tables so backported names and descriptions show up.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "newOutfits",
+          "title": "Also add new outfits (experimental)",
+          "description": "Also add outfits that the donor has for characters this version already has. Their shared character bundle comes from this version, so some new outfits may render incompletely.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subway Surfers Built-in Gamedata Only",
+      "description": "Stops the game from downloading gamedata (characters, products, events) from SYBO's servers, so the gamedata inside the APK, including anything other patches changed, is what the game uses. Character and board bundles still download from SYBO's CDN as usual.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
