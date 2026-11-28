@@ -2,57 +2,23 @@ package app.subwaysurf.patches.ad
 
 import app.morphe.patcher.patch.rawResourcePatch
 import app.subwaysurf.patches.shared.Constants.COMPATIBILITY_SUBWAYSURF
+import app.subwaysurf.patches.shared.NativeSite
+import app.subwaysurf.patches.shared.applyNativeSites
 
-private class RemoveAdSite(val label: String, val anchor: ByteArray, val replacement: ByteArray)
-
-private val INTERSTITIAL_HELPER = byteArrayOf(
-    0xFF.toByte(), 0x43, 0x01, 0xD1.toByte(),
-    0xFE.toByte(), 0x5F, 0x02, 0xA9.toByte(),
-    0xF6.toByte(), 0x57, 0x03, 0xA9.toByte(),
-    0xF4.toByte(), 0x4F, 0x04, 0xA9.toByte(),
-    0x56, 0x6E, 0x01, 0x90.toByte(),
-)
-
-private val SHOULD_SHOW_INTERSTITIAL = byteArrayOf(
-    0xFF.toByte(), 0x43, 0x01, 0xD1.toByte(),
-    0xE8.toByte(), 0x0B, 0x00, 0xFD.toByte(),
-    0xFE.toByte(), 0x0F, 0x00, 0xF9.toByte(),
-    0xF8.toByte(), 0x5F, 0x02, 0xA9.toByte(),
-    0xF6.toByte(), 0x57, 0x03, 0xA9.toByte(),
-    0xF4.toByte(), 0x4F, 0x04, 0xA9.toByte(),
-    0x14, 0x52, 0x01, 0xF0.toByte(),
-)
-
-private val BANNER_CONTROLLER_SHOW = byteArrayOf(
-    0xFE.toByte(), 0x57, 0xBE.toByte(), 0xA9.toByte(),
-    0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-    0x55, 0x52, 0x01, 0x90.toByte(),
-    0x54, 0x34, 0x01, 0xD0.toByte(),
-    0xA8.toByte(), 0xD2.toByte(), 0x7C, 0x39,
-)
-
-private val AD_MANAGER_SHOW_BANNER = byteArrayOf(
-    0xFF.toByte(), 0x03, 0x01, 0xD1.toByte(),
-    0xFE.toByte(), 0x57, 0x02, 0xA9.toByte(),
-    0xF4.toByte(), 0x4F, 0x03, 0xA9.toByte(),
-    0x54, 0x8C.toByte(), 0x00, 0xD0.toByte(),
-    0x88.toByte(), 0x6A, 0x74, 0x39,
-)
-
-private val RETURN_FALSE = byteArrayOf(
-    0x00, 0x00, 0x80.toByte(), 0x52,
-    0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-)
-
-private val RETURN = byteArrayOf(
-    0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-)
-
-private val SITES = listOf(
-    RemoveAdSite("InterstitialsHelper.TryShowInterstitial", INTERSTITIAL_HELPER, RETURN_FALSE),
-    RemoveAdSite("AdPlacementsManager.ShouldShowInterstitial", SHOULD_SHOW_INTERSTITIAL, RETURN_FALSE),
-    RemoveAdSite("AdPlacementsBannersController.Show", BANNER_CONTROLLER_SHOW, RETURN),
-    RemoveAdSite("AdManager.ShowBanner", AD_MANAGER_SHOW_BANNER, RETURN),
+// Interstitials and banners never show: TryShowInterstitial / ShouldShowInterstitial return false, the banner
+// Show methods return immediately. Anchors are the first bytes of each method in that version's libil2cpp.so.
+private val SITES = linkedMapOf(
+    "3.42.2" to listOf(
+        NativeSite("InterstitialsHelper.TryShowInterstitial", "ff4301d1fe1300f9f65703a9f44f04a9152b01d0", 0, "00008052c0035fd6"),
+        NativeSite("AdPlacementsManager.ShouldShowInterstitial", "ff4301d1e80b00fdfe0f00f9f85f02a9f65703a9f44f04a9d41801b0", 0, "00008052c0035fd6"),
+        NativeSite("AdManager.ShowBanner", "ff0301d1fe5702a9f44f03a9b47300b0", 0, "c0035fd6"),
+    ),
+    "3.72.0" to listOf(
+        NativeSite("InterstitialsHelper.TryShowInterstitial", "ff4301d1fe5f02a9f65703a9f44f04a9566e01f0", 0, "00008052c0035fd6"),
+        NativeSite("AdPlacementsManager.ShouldShowInterstitial", "ff4301d1e80b00fdfe0f00f9f85f02a9f65703a9f44f04a9145201f0", 0, "00008052c0035fd6"),
+        NativeSite("AdPlacementsBannersController.Show", "fe57bea9f44f01a955520190543401d0a8d27c39", 0, "c0035fd6"),
+        NativeSite("AdManager.ShowBanner", "ff0301d1fe5702a9f44f03a9548c00d0", 0, "c0035fd6"),
+    ),
 )
 
 @Suppress("unused")
@@ -65,35 +31,6 @@ val subwaySurfersRemoveAds = rawResourcePatch(
     dependsOn(subwaySurfersInstantRewardedAds)
 
     execute {
-        val soFile = get("lib/arm64-v8a/libil2cpp.so", true)
-        val bytes = soFile.readBytes()
-
-        for (site in SITES) {
-            var count = 0
-            var at = -1
-            var i = 0
-            while (i <= bytes.size - site.anchor.size) {
-                var match = true
-                var j = 0
-                while (j < site.anchor.size) {
-                    if (bytes[i + j] != site.anchor[j]) {
-                        match = false
-                        break
-                    }
-                    j++
-                }
-                if (match) {
-                    count++
-                    at = i
-                    if (count > 1) break
-                }
-                i++
-            }
-            require(count == 1) { "${site.label} site not unique: $count matches" }
-
-            site.replacement.copyInto(bytes, at)
-        }
-
-        soFile.writeBytes(bytes)
+        applyNativeSites(get("lib/arm64-v8a/libil2cpp.so", true), SITES)
     }
 }

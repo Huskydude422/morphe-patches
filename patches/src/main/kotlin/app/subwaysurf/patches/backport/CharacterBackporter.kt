@@ -62,6 +62,7 @@ internal class CharacterBackporter(
         }
 
         tCat = AddressablesCatalog(target.read(CATALOG) ?: error("$CATALOG not found"))
+        originalEntryCount = tCat.entries.size
         dCat = AddressablesCatalog(donor.read(CATALOG) ?: error("The donor has no $CATALOG (catalog.bin donors are not supported)"))
         indexDonor()
 
@@ -75,13 +76,13 @@ internal class CharacterBackporter(
                 if (missing.isNotEmpty()) { skip(id, missing); continue }
                 newCharacters += id
             } else if (addNewOutfits) {
-                val add = missingOutfits(tChars, dChars, id).filter { outfit ->
-                    val ref = "$id.${outfit.get("id").asString}"
-                    val missing = missingBundlesFor(listOf(ref.replace('.', '_').lowercase() + "_"))
-                    if (missing.isNotEmpty()) skip(ref, missing)
-                    missing.isEmpty()
-                }
-                if (add.isNotEmpty()) {
+                val add = missingOutfits(tChars, dChars, id)
+                if (add.isEmpty()) continue
+                // New outfits live in the donor's <id>_common bundle, which can't be loaded next to this
+                // version's copy (same internal name), so the whole character switches to the donor's bundles.
+                val missing = missingBundlesFor(listOf(id.lowercase() + "_"))
+                if (missing.isNotEmpty()) { skip("$id outfits", missing); continue }
+                run {
                     outfitAdds[id] = add
                     add.forEach { newOutfits += "$id.${it.get("id").asString}" }
                 }
@@ -148,12 +149,16 @@ internal class CharacterBackporter(
         if (tShopFile != null) log("Listed $listed new characters in the character screen")
 
         // Addressables content.
-        val prefixes = newCharacters.map { it.lowercase() + "_" } + newOutfits.map { it.replace('.', '_').lowercase() + "_" }
+        val replacedPrefixes = outfitAdds.keys.map { it.lowercase() + "_" }
+        val prefixes = newCharacters.map { it.lowercase() + "_" } + replacedPrefixes
         forcedBundles += bundlesFor(prefixes)
-        log("Donor bundles for the selection: ${forcedBundles.size}")
+        val replacedBundles = bundlesFor(replacedPrefixes)
+        log("Donor bundles for the selection: ${forcedBundles.size} (${replacedBundles.size} replacing this version's)")
 
         val assets = forcedBundles.flatMap { dependents[it].orEmpty() }.toSortedSet()
-        assets.forEach { importEntry(it, attachKeys = true) }
+        assets.forEach { a ->
+            importEntry(a, attachKeys = true, replace = dCat.dependencies(a).any { it in replacedBundles })
+        }
         // Bundles nothing points at still get their filename key so they can be found.
         forcedBundles.toList().forEach { importEntry(it, attachKeys = true) }
         log("Imported ${assets.size} addressable assets")
@@ -233,18 +238,25 @@ internal class CharacterBackporter(
     }
 
     /** Copies a donor entry (and, for assets, the bundles it depends on) into the target. Returns its target index. */
-    private fun importEntry(e: Int, attachKeys: Boolean): Int {
+    /**
+     * Copies a donor entry (and, for assets, the bundles it depends on) into the target. Returns its target index.
+     * With [replace], the asset's addresses stop pointing at this version's entries and point at the donor's.
+     */
+    private fun importEntry(e: Int, attachKeys: Boolean, replace: Boolean = false): Int {
         imported[e]?.let { return it }
         val result = if (dCat.isBundle(e)) importBundle(e) else importAsset(e)
         imported[e] = result
         if (attachKeys && !dCat.isBundle(e)) {
             for (k in dCat.keysOf(e)) {
                 val tk = tCat.addKey(dCat.keys[k])
+                if (replace) tCat.buckets[tk].removeAll { it < originalEntryCount }
                 if (result !in tCat.buckets[tk]) tCat.buckets[tk].add(result)
             }
         }
         return result
     }
+
+    private var originalEntryCount = 0
 
     private fun importAsset(e: Int): Int {
         val src = dCat.entries[e]

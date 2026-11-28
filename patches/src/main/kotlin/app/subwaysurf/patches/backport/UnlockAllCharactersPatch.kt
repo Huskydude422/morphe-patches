@@ -28,8 +28,8 @@ private val NOP = byteArrayOf(0x1F, 0x20, 0x03, 0xD5.toByte())
 @Suppress("unused")
 val subwayUnlockAllCharactersPatch = rawResourcePatch(
     name = "Subway Surfers Unlock All Characters",
-    description = "Owns every character and outfit from the start, including backported ones. Meant for this " +
-        "offline build. If a profile created before patching doesn't get them, clear the app's data once.",
+    description = "Owns every character and outfit, including backported ones, on new and existing saves. " +
+        "Meant for this offline build.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_SUBWAYSURF_3_42_2)

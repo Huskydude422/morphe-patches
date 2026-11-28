@@ -2,159 +2,35 @@ package app.subwaysurf.patches.ad
 
 import app.morphe.patcher.patch.rawResourcePatch
 import app.subwaysurf.patches.shared.Constants.COMPATIBILITY_SUBWAYSURF
+import app.subwaysurf.patches.shared.NativeSite
+import app.subwaysurf.patches.shared.applyNativeSites
 
-private class PatchSite(
-    val label: String,
-    val anchor: ByteArray,
-    val targetOffset: Int,
-    val replacement: ByteArray,
-)
-
-private val SITES = listOf(
-    PatchSite(
-        label = "AdsHandler.WatchAd",
-        anchor = byteArrayOf(
-            0xA1.toByte(), 0x02, 0x40, 0xF9.toByte(),
-            0xF4.toByte(), 0x03, 0x00, 0xAA.toByte(),
-            0x30, 0xF3.toByte(), 0x29, 0x94.toByte(),
-            0x60, 0x3E, 0x40, 0xF9.toByte(),
-            0x74, 0x12, 0x00, 0xF9.toByte(),
-        ),
-        targetOffset = 20,
-        replacement = byteArrayOf(
-            0xE0.toByte(), 0x03, 0x13, 0xAA.toByte(),
-            0x61, 0x00, 0x80.toByte(), 0x52,
-            0x09, 0x02, 0x00, 0x94.toByte(),
-            0x41, 0x00, 0x00, 0x14,
-        ),
+// Rewarded ads complete at once: AdsHandler.WatchAd, AdsButtonWidget.RequestOrPlay and SkipAdWithTicket call
+// OnRewardedAdClosed(RewardedAdStatus.Success = 3) instead of playing a video; ad availability checks report
+// ready (AdNativeStatus.Ready = 1) and ticket skipping is turned off.
+private val SITES = linkedMapOf(
+    "3.42.2" to listOf(
+        NativeSite("AdsHandler.WatchAd", "f40300aa20ae4694603e40f9741200f9400d00b4740a01d0946a47f9810240f9", 16, "e00313aa61008052fa01009441000014"),
+        NativeSite("AdsButtonWidget.RequestOrPlay", "fe57bea9f44f01a97420019088527d39", 0, "61008052f8010014"),
+        NativeSite("AdsButtonWidget.HasToSkipAdDueToTickets", "fe0f1ef8f44f01a9542001f088767d39", 0, "00008052c0035fd6"),
+        NativeSite("AdsButtonWidget.SkipAdWithTicket", "ff4302d1fe5707a9f44f08a9552001f0", 0, "6100805289feff17"),
+        NativeSite("AdPlacementsManager.CanSkipAdWithTickets", "fe0f1ef8f44f01a9d41801b088226c39", 0, "00008052c0035fd6"),
+        NativeSite("AdManager.IsInitializedFor", "fe0f1ef8f44f01a93f08007183000054", 0, "20008052c0035fd6"),
+        NativeSite("AdManager.HasAdAvailable", "fe0f1ff808a04039e80000343f080071", 0, "20008052c0035fd6"),
+        NativeSite("AdPlacementsManager.GetRVNativeStatus", "fe0f1ef8f44f01a9d31801b07401019068366c39", 0, "20008052c0035fd6"),
+        NativeSite("AdPlacementsManager.AreAdsCompletelyOffline", "fe0f1ef8f44f01a9d41801b088326c39", 0, "00008052c0035fd6"),
     ),
-    PatchSite(
-        label = "AdsButtonWidget.RequestOrPlay",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x57, 0xBE.toByte(), 0xA9.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x74, 0x5B, 0x01, 0xD0.toByte(),
-            0x88.toByte(), 0x1E, 0x45, 0x39,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x61, 0x00, 0x80.toByte(), 0x52,
-            0xF8.toByte(), 0x01, 0x00, 0x14,
-        ),
-    ),
-    PatchSite(
-        label = "AdsButtonWidget.HasToSkipAdDueToTickets",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1E, 0xF8.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x74, 0x5B, 0x01, 0xB0.toByte(),
-            0x88.toByte(), 0x42, 0x45, 0x39,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x00, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdsButtonWidget.SkipAdWithTicket",
-        anchor = byteArrayOf(
-            0xFF.toByte(), 0x43, 0x02, 0xD1.toByte(),
-            0xFE.toByte(), 0x57, 0x07, 0xA9.toByte(),
-            0xF4.toByte(), 0x4F, 0x08, 0xA9.toByte(),
-            0x75, 0x5B, 0x01, 0xB0.toByte(),
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x61, 0x00, 0x80.toByte(), 0x52,
-            0x89.toByte(), 0xFE.toByte(), 0xFF.toByte(), 0x17,
-        ),
-    ),
-    PatchSite(
-        label = "AdPlacementsManager.CanSkipAdWithTickets(string)",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1D, 0xF8.toByte(),
-            0xF6.toByte(), 0x57, 0x01, 0xA9.toByte(),
-            0xF4.toByte(), 0x4F, 0x02, 0xA9.toByte(),
-            0x15, 0x52, 0x01, 0xF0.toByte(),
-            0x36, 0x34, 0x01, 0xD0.toByte(),
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x00, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdPlacementsManager.CanSkipAdWithTickets(id)",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x57, 0xBE.toByte(), 0xA9.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x15, 0x52, 0x01, 0xF0.toByte(),
-            0xA8.toByte(), 0x0E, 0x7E, 0x39,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x00, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdManager.IsInitializedFor",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1E, 0xF8.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x3F, 0x08, 0x00, 0x71,
-            0x83.toByte(), 0x00, 0x00, 0x54,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x20, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdManager.HasAdAvailable",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1F, 0xF8.toByte(),
-            0x08, 0xE0.toByte(), 0x40, 0x39,
-            0xE8.toByte(), 0x00, 0x00, 0x34,
-            0x3F, 0x08, 0x00, 0x71,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x20, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdPlacementsManager.GetRVNativeStatus",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1E, 0xF8.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x14, 0x52, 0x01, 0xF0.toByte(),
-            0x33, 0x34, 0x01, 0xB0.toByte(),
-            0x88.toByte(), 0x1E, 0x7E, 0x39,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x20, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
-    ),
-    PatchSite(
-        label = "AdPlacementsManager.AreAdsCompletelyOffline",
-        anchor = byteArrayOf(
-            0xFE.toByte(), 0x0F, 0x1E, 0xF8.toByte(),
-            0xF4.toByte(), 0x4F, 0x01, 0xA9.toByte(),
-            0x14, 0x52, 0x01, 0xF0.toByte(),
-            0x88.toByte(), 0x1A, 0x7E, 0x39,
-        ),
-        targetOffset = 0,
-        replacement = byteArrayOf(
-            0x00, 0x00, 0x80.toByte(), 0x52,
-            0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(),
-        ),
+    "3.72.0" to listOf(
+        NativeSite("AdsHandler.WatchAd", "f40300aa30f32994603e40f9741200f9400d00b414400190944244f9810240f9", 16, "e00313aa610080520902009441000014"),
+        NativeSite("AdsButtonWidget.RequestOrPlay", "fe57bea9f44f01a9745b01d0881e4539", 0, "61008052f8010014"),
+        NativeSite("AdsButtonWidget.HasToSkipAdDueToTickets", "fe0f1ef8f44f01a9745b01b088424539", 0, "00008052c0035fd6"),
+        NativeSite("AdsButtonWidget.SkipAdWithTicket", "ff4302d1fe5707a9f44f08a9755b01b0", 0, "6100805289feff17"),
+        NativeSite("AdPlacementsManager.CanSkipAdWithTickets", "fe0f1df8f65701a9f44f02a9155201f0", 0, "00008052c0035fd6"),
+        NativeSite("AdPlacementsManager.CanSkipAdWithTickets", "fe57bea9f44f01a9155201f0a80e7e39", 0, "00008052c0035fd6"),
+        NativeSite("AdManager.IsInitializedFor", "fe0f1ef8f44f01a93f08007183000054", 0, "20008052c0035fd6"),
+        NativeSite("AdManager.HasAdAvailable", "fe0f1ff808e04039e80000343f080071", 0, "20008052c0035fd6"),
+        NativeSite("AdPlacementsManager.GetRVNativeStatus", "fe0f1ef8f44f01a9145201f0333401b0881e7e39", 0, "20008052c0035fd6"),
+        NativeSite("AdPlacementsManager.AreAdsCompletelyOffline", "fe0f1ef8f44f01a9145201f0881a7e39", 0, "00008052c0035fd6"),
     ),
 )
 
@@ -167,35 +43,6 @@ val subwaySurfersInstantRewardedAds = rawResourcePatch(
     compatibleWith(COMPATIBILITY_SUBWAYSURF)
 
     execute {
-        val soFile = get("lib/arm64-v8a/libil2cpp.so", true)
-        val bytes = soFile.readBytes()
-
-        for (site in SITES) {
-            var count = 0
-            var at = -1
-            var i = 0
-            while (i <= bytes.size - site.anchor.size) {
-                var match = true
-                var j = 0
-                while (j < site.anchor.size) {
-                    if (bytes[i + j] != site.anchor[j]) {
-                        match = false
-                        break
-                    }
-                    j++
-                }
-                if (match) {
-                    count++
-                    at = i
-                    if (count > 1) break
-                }
-                i++
-            }
-            require(count == 1) { "${site.label} site not unique: $count matches" }
-
-            site.replacement.copyInto(bytes, at + site.targetOffset)
-        }
-
-        soFile.writeBytes(bytes)
+        applyNativeSites(get("lib/arm64-v8a/libil2cpp.so", true), SITES)
     }
 }

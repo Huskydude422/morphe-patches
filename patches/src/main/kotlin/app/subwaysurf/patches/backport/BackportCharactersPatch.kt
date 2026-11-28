@@ -88,8 +88,8 @@ val subwayBackportCharactersPatch = rawResourcePatch(
         key = "newOutfits",
         default = false,
         title = "Also add new outfits (experimental)",
-        description = "Also add outfits that the donor has for characters this version already has. Their shared " +
-            "character bundle comes from this version, so some new outfits may render incompletely.",
+        description = "Also add outfits that the donor has for characters this version already has. Those " +
+            "characters then use the donor's models for all their outfits.",
     )
 
     execute {
