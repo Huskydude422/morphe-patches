@@ -24,6 +24,8 @@ internal class CharacterBackporter(
     private val remoteBundles: File? = null,
     private val updateLocalization: Boolean = true,
     private val addNewOutfits: Boolean = false,
+    /** List new characters in the character screen (the shop's "characters" group), like the core crew. */
+    private val showInCharacterScreen: Boolean = true,
 ) {
     class Result(
         val characters: List<String>,
@@ -129,6 +131,22 @@ internal class CharacterBackporter(
         }
         log("Adding ${newCharacters.size} characters, ${newOutfits.size} outfits, $addedProducts products")
 
+        // 3.42.2 lists only the shop's "characters" group, owned characters and whatever an event puts on sale,
+        // so without this the new characters exist but never show up.
+        var listed = 0
+        val tShopFile = if (showInCharacterScreen) tGame.read("shop") else null
+        tShopFile?.getAsJsonArray("groups")?.map { it.asJsonObject }?.firstOrNull { it.get("id")?.asString == "characters" }
+            ?.getAsJsonArray("products")?.let { group ->
+                val present = group.map { it.asString }.toMutableSet()
+                for (id in newCharacters) {
+                    val outfits = dChars.getAsJsonObject(id).getAsJsonArray("outfits").map { it.asJsonObject }
+                    val product = (outfits.firstOrNull { it.get("id").asString == "default" } ?: outfits.firstOrNull())
+                        ?.get("unlockProduct")?.asString ?: continue
+                    if (tProducts.has(product) && present.add(product)) { group.add(product); listed++ }
+                }
+            }
+        if (tShopFile != null) log("Listed $listed new characters in the character screen")
+
         // Addressables content.
         val prefixes = newCharacters.map { it.lowercase() + "_" } + newOutfits.map { it.replace('.', '_').lowercase() + "_" }
         forcedBundles += bundlesFor(prefixes)
@@ -145,6 +163,7 @@ internal class CharacterBackporter(
         // Write everything back.
         tGame.write("characters", tCharsFile)
         tGame.write("products", tProductsFile)
+        if (tShopFile != null) tGame.write("shop", tShopFile)
         tGame.save()
         target.write(CATALOG, tCat.toBytes())
         pinLocalCatalog()

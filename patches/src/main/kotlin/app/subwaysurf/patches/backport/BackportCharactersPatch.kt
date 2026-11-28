@@ -77,6 +77,13 @@ val subwayBackportCharactersPatch = rawResourcePatch(
         title = "Use the donor's text",
         description = "Use the donor's localization tables so backported names and descriptions show up.",
     )
+    val showInCharacterScreen by booleanOption(
+        key = "showInCharacterScreen",
+        default = true,
+        title = "Show in the character screen",
+        description = "List the backported characters in the character screen permanently. Otherwise they only " +
+            "appear once owned, like this version's limited characters.",
+    )
     val newOutfits by booleanOption(
         key = "newOutfits",
         default = false,
@@ -95,6 +102,7 @@ val subwayBackportCharactersPatch = rawResourcePatch(
                 remoteBundles = remoteBundlesDir?.takeIf { it.isNotBlank() }?.let(::File),
                 updateLocalization = updateLocalization ?: true,
                 addNewOutfits = newOutfits ?: false,
+                showInCharacterScreen = showInCharacterScreen ?: true,
             ).run(characters.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() })
             println("[backport] Characters: ${result.characters.joinToString()}")
             if (result.outfits.isNotEmpty()) println("[backport] Outfits: ${result.outfits.joinToString()}")
