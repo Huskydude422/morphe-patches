@@ -7,6 +7,11 @@ on:
       - main
       - dev
 
+# One release at a time: overlapping runs race on the release commit, tag and notes refs.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
