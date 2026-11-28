@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-28T13:34:01",
-  "description": "## [1.1.1](https://github.com/Huskydude422/morphe-patches/compare/v1.1.0...v1.1.1) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* unlock all characters on existing saves ([d5cee32](https://github.com/Huskydude422/morphe-patches/commit/d5cee32b6ba64017ce89ae61cd2968254f948359))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.1.1/patches-1.1.1.mpp",
+  "created_at": "2026-11-28T13:55:38",
+  "description": "## [1.1.2](https://github.com/Huskydude422/morphe-patches/compare/v1.1.1...v1.1.2) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* backported outfits use the donor's character bundles; remove other apps ([bc8636f](https://github.com/Huskydude422/morphe-patches/commit/bc8636f2ebc4719c88a4566b29f94f7d2b17aa0a))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.1.2/patches-1.1.2.mpp",
   "signature_download_url": "",
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
