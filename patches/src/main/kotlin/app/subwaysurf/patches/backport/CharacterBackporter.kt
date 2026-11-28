@@ -25,7 +25,13 @@ internal class CharacterBackporter(
     private val updateLocalization: Boolean = true,
     private val addNewOutfits: Boolean = false,
 ) {
-    class Result(val characters: List<String>, val outfits: List<String>, val bundlesCopied: Int, val bundlesRemote: Int)
+    class Result(
+        val characters: List<String>,
+        val outfits: List<String>,
+        val bundlesCopied: Int,
+        val bundlesRemote: Int,
+        val skipped: List<String> = emptyList(),
+    )
 
     private lateinit var tCat: AddressablesCatalog
     private lateinit var dCat: AddressablesCatalog
@@ -53,29 +59,49 @@ internal class CharacterBackporter(
             }
         }
 
+        tCat = AddressablesCatalog(target.read(CATALOG) ?: error("$CATALOG not found"))
+        dCat = AddressablesCatalog(donor.read(CATALOG) ?: error("The donor has no $CATALOG (catalog.bin donors are not supported)"))
+        indexDonor()
+
+        // Decide what to add before changing anything, so a character with missing bundles is skipped whole.
         val newCharacters = mutableListOf<String>()
         val newOutfits = mutableListOf<String>() // "<id>.<outfit>"
+        val outfitAdds = LinkedHashMap<String, List<JsonObject>>()
         for (id in wanted) {
             if (!tChars.has(id)) {
-                tChars.add(id, dChars.get(id).deepCopy())
+                val missing = missingBundlesFor(listOf(id.lowercase() + "_"))
+                if (missing.isNotEmpty()) { skip(id, missing); continue }
                 newCharacters += id
             } else if (addNewOutfits) {
-                val missing = missingOutfits(tChars, dChars, id)
-                val character = tChars.getAsJsonObject(id)
-                val have = character.getAsJsonArray("outfits").map { it.asJsonObject }
-                val add = missing.map { it.deepCopy() }
-                // Keep the donor's outfit order; outfits only this version has stay after them.
-                val donorOrder = dChars.getAsJsonObject(id).getAsJsonArray("outfits").map { it.asJsonObject.get("id").asString }
-                val merged = (have + add).sortedBy { o -> donorOrder.indexOf(o.get("id").asString).let { if (it < 0) Int.MAX_VALUE else it } }
-                character.add("outfits", JsonArray().apply { merged.forEach { add(it) } })
-                add.forEach { newOutfits += "$id.${it.get("id").asString}" }
+                val add = missingOutfits(tChars, dChars, id).filter { outfit ->
+                    val ref = "$id.${outfit.get("id").asString}"
+                    val missing = missingBundlesFor(listOf(ref.replace('.', '_').lowercase() + "_"))
+                    if (missing.isNotEmpty()) skip(ref, missing)
+                    missing.isEmpty()
+                }
+                if (add.isNotEmpty()) {
+                    outfitAdds[id] = add
+                    add.forEach { newOutfits += "$id.${it.get("id").asString}" }
+                }
             } else {
                 log("Skipping $id: already in this version")
             }
         }
+        if (skipped.isNotEmpty()) log("Skipped ${skipped.size} (bundles missing from the donor): ${skipped.joinToString()}")
         if (newCharacters.isEmpty() && newOutfits.isEmpty()) {
             log("Nothing to backport")
-            return Result(emptyList(), emptyList(), 0, 0)
+            return Result(emptyList(), emptyList(), 0, 0, skipped)
+        }
+
+        for (id in newCharacters) tChars.add(id, dChars.get(id).deepCopy())
+        for ((id, add) in outfitAdds) {
+            val character = tChars.getAsJsonObject(id)
+            val have = character.getAsJsonArray("outfits").map { it.asJsonObject }
+            // Keep the donor's outfit order; outfits only this version has stay after them.
+            val donorOrder = dChars.getAsJsonObject(id).getAsJsonArray("outfits").map { it.asJsonObject.get("id").asString }
+            val merged = (have + add.map { it.deepCopy() })
+                .sortedBy { o -> donorOrder.indexOf(o.get("id").asString).let { if (it < 0) Int.MAX_VALUE else it } }
+            character.add("outfits", JsonArray().apply { merged.forEach { add(it) } })
         }
 
         // Products that unlock the new characters/outfits.
@@ -104,31 +130,15 @@ internal class CharacterBackporter(
         log("Adding ${newCharacters.size} characters, ${newOutfits.size} outfits, $addedProducts products")
 
         // Addressables content.
-        tCat = AddressablesCatalog(target.read(CATALOG) ?: error("$CATALOG not found"))
-        dCat = AddressablesCatalog(donor.read(CATALOG) ?: error("The donor has no $CATALOG (catalog.bin donors are not supported)"))
-
-        val charPrefixes = newCharacters.map { it.lowercase() + "_" }
-        val outfitPrefixes = newOutfits.map { it.replace('.', '_').lowercase() + "_" }
-        for (e in dCat.entries.indices) {
-            if (!dCat.isBundle(e)) continue
-            val name = dCat.fileName(e)
-            val m = CHARACTER_BUNDLE.find(name) ?: continue
-            val rest = m.groupValues[1]
-            if (charPrefixes.any { rest.startsWith(it) } || outfitPrefixes.any { rest.startsWith(it) }) forcedBundles += e
-        }
+        val prefixes = newCharacters.map { it.lowercase() + "_" } + newOutfits.map { it.replace('.', '_').lowercase() + "_" }
+        forcedBundles += bundlesFor(prefixes)
         log("Donor bundles for the selection: ${forcedBundles.size}")
 
-        var assets = 0
-        for (e in dCat.entries.indices) {
-            if (dCat.isBundle(e)) continue
-            if (dCat.dependencies(e).any { it in forcedBundles }) {
-                importEntry(e, attachKeys = true)
-                assets++
-            }
-        }
+        val assets = forcedBundles.flatMap { dependents[it].orEmpty() }.toSortedSet()
+        assets.forEach { importEntry(it, attachKeys = true) }
         // Bundles nothing points at still get their filename key so they can be found.
-        forcedBundles.forEach { importEntry(it, attachKeys = true) }
-        log("Imported $assets addressable assets")
+        forcedBundles.toList().forEach { importEntry(it, attachKeys = true) }
+        log("Imported ${assets.size} addressable assets")
 
         if (updateLocalization) replaceLocalization()
 
@@ -139,7 +149,62 @@ internal class CharacterBackporter(
         target.write(CATALOG, tCat.toBytes())
         pinLocalCatalog()
         log("Copied $copied bundles into the APK, $remote left to download from SYBO's CDN")
-        return Result(newCharacters, newOutfits, copied, remote)
+        return Result(newCharacters, newOutfits, copied, remote, skipped)
+    }
+
+    private val skipped = mutableListOf<String>()
+    private fun skip(what: String, missing: Collection<String>) {
+        skipped += what
+        log("Skipping $what: the donor lacks ${missing.size} built-in bundle(s), e.g. ${missing.first()}")
+    }
+
+    /** Donor character bundles, by the part of their name after "_assets_", and asset entries by bundle. */
+    private val characterBundles = ArrayList<Pair<Int, String>>()
+    private val dependents = HashMap<Int, MutableList<Int>>()
+
+    private fun indexDonor() {
+        for (e in dCat.entries.indices) {
+            if (dCat.isBundle(e)) {
+                CHARACTER_BUNDLE.find(dCat.fileName(e))?.let { characterBundles += e to it.groupValues[1] }
+            } else {
+                dCat.dependencies(e).forEach { dependents.getOrPut(it) { mutableListOf() } += e }
+            }
+        }
+    }
+
+    private fun bundlesFor(prefixes: List<String>): Set<Int> =
+        characterBundles.filter { (_, rest) -> prefixes.any { rest.startsWith(it) } }.mapTo(HashSet()) { it.first }
+
+    /** Built-in donor bundles the selection would need that can be found neither in the donor nor in the target. */
+    private fun missingBundlesFor(prefixes: List<String>): Set<String> {
+        val forced = bundlesFor(prefixes)
+        val needed = HashSet<Int>(forced)
+        for (b in forced) dependents[b]?.forEach { a -> needed += dCat.dependencies(a) }
+        return needed.filter { b -> needsImport(b, b in forced) && !bundleAvailable(b) }.mapTo(LinkedHashSet()) { dCat.fileName(it) }
+    }
+
+    /** Whether a donor bundle has to be copied (false when the target already has it or an equivalent shared one). */
+    private fun needsImport(e: Int, forced: Boolean): Boolean {
+        if (tCat.bundleByFileName(dCat.fileName(e)) != null) return false
+        if (!forced) dCat.bundleOptions(e)?.get("m_BundleName")?.asString?.let { if (tCat.bundleByName(it) != null) return false }
+        return true
+    }
+
+    private fun bundleAvailable(e: Int): Boolean {
+        val id = dCat.internalId(e)
+        if (!id.startsWith(AddressablesCatalog.RUNTIME_PATH)) return true // remote: downloads at runtime
+        return locateBuiltin(e) != null
+    }
+
+    /** The donor path of a built-in bundle: its path under the runtime folder, else any donor file of that name. */
+    private fun locateBuiltin(e: Int): String? {
+        val relative = dCat.internalId(e).removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
+        val direct = "assets/aa/$relative"
+        if (donor.exists(direct)) return direct
+        val options = dCat.bundleOptions(e)
+        findCachedBundle(dCat.fileName(e), options?.get("m_BundleName")?.asString, options?.get("m_Hash")?.asString)
+            ?.let { return CACHED + it.path }
+        return donor.findByName(dCat.fileName(e))
     }
 
     private fun missingOutfits(t: JsonObject, d: JsonObject, id: String): List<JsonObject> {
@@ -189,9 +254,13 @@ internal class CharacterBackporter(
         val localPath = "assets/aa/Android/$file"
         val internalId: String = when {
             donorId.startsWith(AddressablesCatalog.RUNTIME_PATH) -> {
-                val bytes = donor.read(localPath) ?: error("Donor bundle $localPath is missing")
-                target.write(localPath, bytes); copied++
-                "${AddressablesCatalog.RUNTIME_PATH}/Android/$file"
+                val source = locateBuiltin(e) ?: error("Donor bundle $file is missing")
+                val bytes = if (source.startsWith(CACHED)) File(source.removePrefix(CACHED)).readBytes()
+                else donor.read(source) ?: error("Donor bundle $source is missing")
+                // Keep the bundle's place under the runtime folder (3.72.0 uses Android/<version>/...).
+                val relative = donorId.removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
+                target.write("assets/aa/$relative", bytes); copied++
+                donorId
             }
             else -> {
                 val cached = findCachedBundle(file, bundleName, options?.get("m_Hash")?.asString)
@@ -235,8 +304,13 @@ internal class CharacterBackporter(
             val tk = tCat.keyOf(text) ?: continue
             val donorEntries = dCat.buckets[k].filter { !dCat.isBundle(it) }
             if (donorEntries.isEmpty()) continue
-            donorEntries.flatMap { dCat.dependencies(it) }
-                .filter { dCat.fileName(it).startsWith("sybo.localization-") }.forEach { forcedBundles += it }
+            val own = donorEntries.flatMap { dCat.dependencies(it) }.filter { dCat.fileName(it).startsWith("sybo.localization-") }
+            val deps = donorEntries.flatMap { dCat.dependencies(it) }
+            if (deps.any { needsImport(it, it in own) && !bundleAvailable(it) }) {
+                log("Keeping this version's $text: the donor's bundle is missing")
+                continue
+            }
+            forcedBundles += own
             val newEntries = donorEntries.map { importEntry(it, attachKeys = false) }
             tCat.buckets[tk].clear()
             tCat.buckets[tk].addAll(newEntries)
@@ -269,6 +343,7 @@ internal class CharacterBackporter(
     companion object {
         const val CATALOG = "assets/aa/catalog.json"
         const val SETTINGS = "assets/aa/settings.json"
+        private const val CACHED = "file:"
         private val CHARACTER_BUNDLE = Regex("^(?:characters|characterpreviews|characterposes)-(?:builtin|remote)_assets_(.+)$")
     }
 }

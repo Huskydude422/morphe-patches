@@ -9,6 +9,9 @@ internal interface ApkFiles {
     fun read(path: String): ByteArray?
     fun write(path: String, data: ByteArray)
     fun exists(path: String): Boolean = read(path) != null
+
+    /** The path of some file with this name, for donors that keep bundles in an unexpected folder. */
+    fun findByName(name: String): String? = null
 }
 
 /** The APK being patched, through the patcher's `get(path, copy)`. */
@@ -26,6 +29,8 @@ internal class PatchedApkFiles(private val get: (String) -> File) : ApkFiles {
 internal class DirectoryApkFiles(private val root: File) : ApkFiles {
     override fun read(path: String): ByteArray? = File(root, path).takeIf { it.isFile }?.readBytes()
     override fun exists(path: String) = File(root, path).isFile
+    override fun findByName(name: String): String? =
+        root.walkTopDown().firstOrNull { it.isFile && it.name == name }?.relativeTo(root)?.invariantSeparatorsPath
     override fun write(path: String, data: ByteArray) {
         val file = File(root, path)
         file.parentFile?.mkdirs()
@@ -76,6 +81,21 @@ internal class DonorApk(source: File) : ApkFiles, Closeable {
         }
         return null
     }
+
+    override fun exists(path: String): Boolean {
+        directory?.let { return File(it, path).isFile }
+        return zips.any { it.getEntry(path) != null }
+    }
+
+    private val byName: Map<String, String> by lazy {
+        val map = HashMap<String, String>()
+        directory?.walkTopDown()?.filter { it.isFile }?.forEach { map.putIfAbsent(it.name, it.relativeTo(directory).invariantSeparatorsPath) }
+        for (zip in zips) zip.entries().asSequence().filter { !it.isDirectory }
+            .forEach { map.putIfAbsent(it.name.substringAfterLast('/'), it.name) }
+        map
+    }
+
+    override fun findByName(name: String): String? = byName[name]
 
     override fun write(path: String, data: ByteArray) = throw UnsupportedOperationException("The donor is read only")
 
