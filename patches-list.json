@@ -1,7 +1,99 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "patches": [
+    {
+      "name": "Subway Surfers Backport Boards and Profile Items",
+      "description": "Adds hoverboards (with their upgrades), profile portraits and profile frames from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "donorApk",
+          "title": "Donor APK",
+          "description": "Path to a newer Subway Surfers APK (.apk, or a split bundle .apks/.xapk/.apkm, or an extracted APK folder) to take the boards and profile items from. Can be the same file as for Backport Characters.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "boards",
+          "title": "Boards",
+          "description": "Comma-separated board ids from the donor's boards.json (for example \"zapline,arenaRider\"), \"all\" for every board this version does not have, or \"none\" to skip boards.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "all",
+          "values": null
+        },
+        {
+          "key": "profileItems",
+          "title": "Profile portraits and frames",
+          "description": "Add every profile portrait, frame and background this version does not have.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "newUpgrades",
+          "title": "Also add new board upgrades",
+          "description": "Also add upgrades the donor has for boards this version already has. Those boards then use the donor's models for all their upgrades.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "showInBoardScreen",
+          "title": "Show in the board screen",
+          "description": "List the backported boards in the board screen permanently. Otherwise they only appear once owned, like this version's limited boards.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "remoteBundlesDir",
+          "title": "Downloaded bundles folder",
+          "description": "Optional. Folder of the donor's remote bundles, either as .bundle files or as a UnityCache \"Shared\" folder copied from a device running the newer version. Bundles found there are put inside the APK; the rest are downloaded from SYBO's CDN at runtime.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "updateLocalization",
+          "title": "Use the donor's text",
+          "description": "Use the donor's localization tables so backported names and descriptions show up.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
     {
       "name": "Subway Surfers Backport Characters",
       "description": "Adds characters from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor.",
@@ -213,8 +305,8 @@
       "options": []
     },
     {
-      "name": "Subway Surfers Unlock All Characters",
-      "description": "Owns every character and outfit, including backported ones, on new and existing saves. Meant for this offline build.",
+      "name": "Subway Surfers Unlock All Items",
+      "description": "Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"

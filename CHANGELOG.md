@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Huskydude422/morphe-patches/compare/v1.1.3...v1.2.0) (2026-11-28)
+
+### ✨ New Features
+
+* backport boards and profile items; unlock them too ([165c4b5](https://github.com/Huskydude422/morphe-patches/commit/165c4b5278f1fafe091b826e5d9af22890cc8fee))
+
 ## [1.1.3](https://github.com/Huskydude422/morphe-patches/compare/v1.1.2...v1.1.3) (2026-11-28)
 
 ### 🐛 Bug Fixes
