@@ -1,3 +1,9 @@
+## [1.1.2](https://github.com/Huskydude422/morphe-patches/compare/v1.1.1...v1.1.2) (2026-11-28)
+
+### 🐛 Bug Fixes
+
+* backported outfits use the donor's character bundles; remove other apps ([bc8636f](https://github.com/Huskydude422/morphe-patches/commit/bc8636f2ebc4719c88a4566b29f94f7d2b17aa0a))
+
 ## [1.1.1](https://github.com/Huskydude422/morphe-patches/compare/v1.1.0...v1.1.1) (2026-11-28)
 
 ### 🐛 Bug Fixes
