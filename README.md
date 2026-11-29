@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
+> **[v1.6.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.6.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
 <details open>
 <summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -47,7 +47,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Subway Surfers Built-in Gamedata Only](#subway-surfers-built-in-gamedata-only) | Stops the game from downloading gamedata (characters, products, events) from SYBO's servers, so the gamedata inside the APK, including anything other patches changed, is what the game uses. Character and board bundles still download from SYBO's CDN as usual. |  |
 | [Subway Surfers Free IAP](#subway-surfers-free-iap) | Coins, keys and shop items are granted instantly and free without Google Play billing. |  |
 | [Subway Surfers Instant Rewarded Ads](#subway-surfers-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video, and ad availability is forced ready so shop ad offers work without the ad SDK. Interstitial and banner ads are untouched. |  |
-| [Subway Surfers Playable Officer](#subway-surfers-playable-officer) | Adds the officer (the guard who chases you) as a surfer. In runs he takes the place of a stand-in surfer's model and uses the guard look of the stage, or the one picked with the guard picker, while another officer still chases you. Experimental: he only has his chase animations, so jumps and rolls do not animate, and the character screen shows the stand-in. | • Stand-in surfer |
+| [Subway Surfers Playable Officer](#subway-surfers-playable-officer) | Experimental. Adds the officer (the guard who chases you) as a surfer. In runs he takes the place of a stand-in surfer's model, uses the guard look of the stage (or the one picked with the guard picker) and plays his own chase animations when you jump, roll and change lanes, while another officer still chases you. The character screen shows the stand-in. | • Stand-in surfer |
 | [Subway Surfers Remove Ads](#subway-surfers-remove-ads) | Removes interstitial and banner ads. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
 | [Subway Surfers Stage Selector](#subway-surfers-stage-selector) | Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. The main menu's free Token Box button becomes a guard picker: the guard (and dog) of the chosen stage chases you on every stage. Stages that are not built into the APK download from SYBO's CDN when first picked. | • Only built-in stages |
 | [Subway Surfers Unlock All Items](#subway-surfers-unlock-all-items) | Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build. |  |

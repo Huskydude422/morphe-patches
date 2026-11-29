@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/Huskydude422/morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* officer copies the player's animations; playable officer is off by default ([6beb100](https://github.com/Huskydude422/morphe-patches/commit/6beb100be21ec3046643718e7d7a0ccb935a3309))
+
 ## [1.6.0](https://github.com/Huskydude422/morphe-patches/compare/v1.5.0...v1.6.0) (2026-11-29)
 
 ### ✨ New Features

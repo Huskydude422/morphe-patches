@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "patches": [
     {
       "name": "Attack Hole Free IAP",
@@ -533,8 +533,8 @@
     },
     {
       "name": "Subway Surfers Playable Officer",
-      "description": "Adds the officer (the guard who chases you) as a surfer. In runs he takes the place of a stand-in surfer's model and uses the guard look of the stage, or the one picked with the guard picker, while another officer still chases you. Experimental: he only has his chase animations, so jumps and rolls do not animate, and the character screen shows the stand-in.",
-      "default": true,
+      "description": "Experimental. Adds the officer (the guard who chases you) as a surfer. In runs he takes the place of a stand-in surfer's model, uses the guard look of the stage (or the one picked with the guard picker) and plays his own chase animations when you jump, roll and change lanes, while another officer still chases you. The character screen shows the stand-in.",
+      "default": false,
       "dependencies": [
         "RawResourcePatch",
         "RawResourcePatch"
