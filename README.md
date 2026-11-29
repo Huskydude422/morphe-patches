@@ -9,7 +9,26 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.3.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;12 patches total
+<details open>
+<summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.0.20 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Attack Hole Free IAP](#attack-hole-free-iap) | Shop purchases (gem and coin packs, starter packs, No Ads, VIP) are granted instantly and free without Google Play billing, also when offline. |  |
+| [Attack Hole Instant Rewarded Ads](#attack-hole-instant-rewarded-ads) | Rewarded ad buttons (extra coins, skins, revives, upgrades) grant their reward immediately without playing a video, and they are always available. |  |
+| [Attack Hole Remove Ads](#attack-hole-remove-ads) | Removes interstitial and banner ads and counts No Ads as bought. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
+| [Attack Hole Unlock All Items](#attack-hole-unlock-all-items) | Owns every hole skin and weapon skin, on new and existing saves. Meant for this offline build. |  |
+| [Attack Hole VIP](#attack-hole-vip) | Makes the VIP subscription always active, with its VIP-only skins and perks. |  |
+
+</details>
+
 <details open>
 <summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>

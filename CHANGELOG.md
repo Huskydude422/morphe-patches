@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Huskydude422/morphe-patches/compare/v1.2.0...v1.3.0) (2026-11-29)
+
+### ✨ New Features
+
+* add Attack Hole 1.0.20 patches (remove ads, instant rewarded ads, free IAP, unlock all, VIP) ([0d9a82e](https://github.com/Huskydude422/morphe-patches/commit/0d9a82e5ad8e9ac21117204324b73ddd64978ac9))
+
 ## [1.2.0](https://github.com/Huskydude422/morphe-patches/compare/v1.1.3...v1.2.0) (2026-11-28)
 
 ### ✨ New Features
