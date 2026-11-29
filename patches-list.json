@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "patches": [
     {
       "name": "Attack Hole Free IAP",
@@ -466,6 +466,234 @@
       "options": []
     },
     {
+      "name": "Subway Surfers City Backport Skins",
+      "description": "Adds surfer skins from a newer Subway Surfers City (2.5.0, the last version on the same Unity version): their configs, gamedata and Addressables entries. The skins' models download from SYBO's CDN like the game's own remote skins. Use with Unlock All to own them. Needs the newer APK as the donor.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "donorApk",
+          "title": "Donor APK",
+          "description": "Path to Subway Surfers City 2.5.0 (.apk, or a split bundle .apks/.xapk/.apkm, or an extracted APK folder). Versions on Unity 6 (2.7.0 and later) can't be used.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "skins",
+          "title": "Skins",
+          "description": "Comma-separated skin names as in the donor's SurferSkinConfig_<name> (for example \"Jake_RetroNeon,Tricky_BGirl\"), or \"all\".",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "all",
+          "values": null
+        },
+        {
+          "key": "replaceSurferBundles",
+          "title": "Also skins that need a surfer's newer main bundle (experimental)",
+          "description": "A few skins (Zara, Prince K, one Ash skin) use assets that only the donor's copy of that surfer's main bundle has. This switches those surfers to the donor's bundle so the skins can be added.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "updateLocalization",
+          "title": "Use the donor's text",
+          "description": "Use the donor's localization tables so the new skin names show up.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "remoteBundlesDir",
+          "title": "Downloaded bundles folder",
+          "description": "Optional. Folder of the donor's remote bundles (.bundle files or a UnityCache \"Shared\" folder). Bundles found there are put inside the APK; the rest download from SYBO's CDN.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subway Surfers City Free IAP",
+      "description": "Real-money shop items are granted instantly and free without Google Play billing.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers City Instant Rewarded Ads",
+      "description": "Rewarded ad buttons grant their reward immediately without playing a video or needing a connection. Interstitial ads are untouched.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers City Offline",
+      "description": "Stops the game from checking for updates and from talking to SYBO's game servers: no \"update required\" prompt, the gamedata inside the APK is always used (including anything other patches changed), and login, cloud save and analytics are switched off. Downloadable content still comes from SYBO's CDN while online, and the game plays offline once it has it.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blockMetaServer",
+          "title": "Block the game server",
+          "description": "Point the login / profile / cloud save server at an address that cannot resolve, so the game always runs in its offline mode. Turn off to keep online features (and the server's version check).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subway Surfers City Remove Ads",
+      "description": "Removes interstitial ads and never starts the ad SDK. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted.",
+      "default": true,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers City Unlock All",
+      "description": "Owns every surfer, surfer skin and board, on new and existing saves. Meant for this offline build.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "unreleased",
+          "title": "Include unreleased surfers",
+          "description": "Also unlock surfers the gamedata marks as not available yet. Their content may be missing from this version, so they can show up broken.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Subway Surfers Free IAP",
       "description": "Coins, keys and shop items are granted instantly and free without Google Play billing.",
       "default": true,
@@ -481,13 +709,6 @@
           "targets": [
             {
               "version": "3.42.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.72.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -514,13 +735,6 @@
           "targets": [
             {
               "version": "3.42.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.72.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -588,13 +802,6 @@
           "targets": [
             {
               "version": "3.42.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "3.72.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

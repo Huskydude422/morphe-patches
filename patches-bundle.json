@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-29T10:32:14",
-  "description": "## [1.6.1](https://github.com/Huskydude422/morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* officer copies the player's animations; playable officer is off by default ([6beb100](https://github.com/Huskydude422/morphe-patches/commit/6beb100be21ec3046643718e7d7a0ccb935a3309))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.6.1/patches-1.6.1.mpp",
+  "created_at": "2026-11-29T11:29:01",
+  "description": "## [1.6.2](https://github.com/Huskydude422/morphe-patches/compare/v1.6.1...v1.6.2) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* quotation marks ([319d939](https://github.com/Huskydude422/morphe-patches/commit/319d939bc147ed7c0bab8327dd64c987350067b8))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.6.2/patches-1.6.2.mpp",
   "signature_download_url": "",
-  "version": "1.6.1"
+  "version": "1.6.2"
 }

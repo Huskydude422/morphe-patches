@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.6.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
+> **[v1.6.2](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.6.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;22 patches total
 <details open>
 <summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -51,6 +51,26 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Subway Surfers Remove Ads](#subway-surfers-remove-ads) | Removes interstitial and banner ads. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
 | [Subway Surfers Stage Selector](#subway-surfers-stage-selector) | Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. The main menu's free Token Box button becomes a guard picker: the guard (and dog) of the chosen stage chases you on every stage. Stages that are not built into the APK download from SYBO's CDN when first picked. | • Only built-in stages |
 | [Subway Surfers Unlock All Items](#subway-surfers-unlock-all-items) | Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build. |  |
+
+</details>
+
+<details open>
+<summary>📦 Subway Surfers City&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.2.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Subway Surfers City Backport Skins](#subway-surfers-city-backport-skins) | Adds surfer skins from a newer Subway Surfers City (2.5.0, the last version on the same Unity version): their configs, gamedata and Addressables entries. The skins' models download from SYBO's CDN like the game's own remote skins. Use with Unlock All to own them. Needs the newer APK as the donor. | • Donor APK<br>• Skins<br>• Also skins that need a surfer's newer main bundle (experimental)<br>• Use the donor's text<br>• Downloaded bundles folder |
+| [Subway Surfers City Free IAP](#subway-surfers-city-free-iap) | Real-money shop items are granted instantly and free without Google Play billing. |  |
+| [Subway Surfers City Instant Rewarded Ads](#subway-surfers-city-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video or needing a connection. Interstitial ads are untouched. |  |
+| [Subway Surfers City Offline](#subway-surfers-city-offline) | Stops the game from checking for updates and from talking to SYBO's game servers: no "update required" prompt, the gamedata inside the APK is always used (including anything other patches changed), and login, cloud save and analytics are switched off. Downloadable content still comes from SYBO's CDN while online, and the game plays offline once it has it. | • Block the game server |
+| [Subway Surfers City Remove Ads](#subway-surfers-city-remove-ads) | Removes interstitial ads and never starts the ad SDK. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
+| [Subway Surfers City Unlock All](#subway-surfers-city-unlock-all) | Owns every surfer, surfer skin and board, on new and existing saves. Meant for this offline build. | • Include unreleased surfers |
 
 </details>
 

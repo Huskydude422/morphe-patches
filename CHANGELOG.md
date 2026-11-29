@@ -1,3 +1,9 @@
+## [1.6.2](https://github.com/Huskydude422/morphe-patches/compare/v1.6.1...v1.6.2) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* quotation marks ([319d939](https://github.com/Huskydude422/morphe-patches/commit/319d939bc147ed7c0bab8327dd64c987350067b8))
+
 ## [1.6.1](https://github.com/Huskydude422/morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-29)
 
 ### 🐛 Bug Fixes
