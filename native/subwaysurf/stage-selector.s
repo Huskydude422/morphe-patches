@@ -238,6 +238,29 @@ boot_pick:
     ldp x29, x30, [sp], #0x20
     ret
 
+// MainRunnerSceneContext.GetThemeInfoToLoad, instead of "ldr x20, [x22, #0x10]" (the scene's TargetCity):
+// the saved stage wins, also for a scene info made before the stage was picked
+info_hook:
+    stp x29, x30, [sp, #-0x20]!
+    stp x19, x21, [sp, #0x10]
+    ldr x20, [x22, #0x10]
+    bl saved_stage
+    cbz x0, 9f
+    mov w1, #6
+    mov x2, xzr
+    bl SUBSTR
+    mov x19, x0
+    bl get_cities
+    cbz x0, 9f
+    mov x1, x19
+    mov x2, xzr
+    bl CM_GETCITY
+    cbz x0, 9f
+    mov x20, x0
+9:  ldp x19, x21, [sp, #0x10]
+    ldp x29, x30, [sp], #0x20
+    ret
+
 // SettingsSlice.OnPrepare, instead of GetCountryNameKey(composer, country): x19 = SettingsSlice
 ctext_hook:
     stp x29, x30, [sp, #-0x30]!

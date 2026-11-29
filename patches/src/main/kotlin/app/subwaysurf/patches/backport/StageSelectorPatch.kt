@@ -15,7 +15,8 @@ import com.google.gson.JsonObject
  *  - picking one saves the key in PlayerPrefs and loads that city right away, through the game's own
  *    TestLabAbstractScenario.TravelToCity (ThemeSystem.LoadCityAsync + RouteSystem.GenerateRoute); when the list
  *    was opened during a run (pause menu settings) the stage is only saved and loads on the next start;
- *  - on start, SceneLoadingDefault.Load takes the saved city instead of the featured one;
+ *  - on start, the scene setup (SceneLoadingDefault.Load, BaseRunnerSceneInfo.GetOrCreateFromScene and
+ *    MainRunnerSceneContext.GetThemeInfoToLoad) takes the saved city instead of the featured one;
  *  - the Country row shows the saved stage's name.
  * The code lives in a cave over TestingMetricsBuilder.MeasureRendering (only used by SYBO's test lab). Its source
  * is native/subwaysurf/stage-selector.s in this repository; the hex below is that file assembled for 3.42.2.
@@ -26,7 +27,7 @@ private val SITES = linkedMapOf(
             "code cave (TestingMetricsBuilder.MeasureRendering, test-lab only)",
             "e80f1afcfe6f01a9fa6702a9f85f03a9f65704a9f44f05a9741a01d0760301d0f50201d088a26339",
             0,
-            "c0035fd6fd7bbfa9200301b0006443f9dbdbf297280301b0086543f9000140f9fd7bc1a8c0035fd6400200b40c1040b99f190071eb0100540d4041f86e0e80d28e0ea0f22e0cc0f2ee0ce0f2bf010eeb010100540dc041b8ae0c80524e07a072bf010e6b6100005420008052c0035fd600008052c0035fd6fd7bbfa9e2ffff97e1031faa25926f94e80300aae7ffff971f00007100119f9afd7bc1a8c0035fd6691a01d03fa12339fe0f1ef861a2fb17fd7bbea9f30b00f9f30300aac00201f0002845f9aedbf2972a008052600e41f9400100b4c80201f0082945f9010140f9093235942a008052800000b408404039480000344a008052691a01d02aa12339e00313aaf30b40f9fd7bc2a8fe0f1ef82aa2fb17691a01d029a1633969000035082440f9c0035fd6fd7bbfa9d3ffff97e80300aafd7bc1a8c0035fd6fd7bbfa96e8afb9720010034e00a40f9b7ffff97691a01d029a163393f010071e9079f1a1f00096be0179f1afd7bc1a8c0035fd6fd7bbfa9e002019000c843f980dbf297e002019000ec42f97ddbf297e802019008c943f9000140f909e040b9a9000035b8dbf297e802019008c943f9000140f9085c40f9000140f9a00000b4e802019008ed42f9010140f9cf313594fd7bc1a8c0035fd6691a01d029a1633969000035fe57bea9828afb17fd7bbda9f35301a9f55b02a9f30300aaf40301aae00301aa8affff97c0030034e00314aac1008052e2031faa78f24894f50300aad5ffff97e00200b4e10315aae2031faa64b20194600200b4f60300aa748e00f972ffff97e10314aae2031faa7f916f94e0031faadc916f94691a01d029a163393f050071a1000054e0031faae10316aae2031faaa5edff97e00313aa5d89fb97f55b42a9f35341a9fd7bc3a8c0035fd6fd7bbea9f35301a9f30300aa78ffff97600100b4c1008052e2031faa53f24894e10300aae00313aae2031faa41b20194600000b4600a00f904000014e00313aae1031faac0b10194f35341a9fd7bc2a8c0035fd6fd7bbda9f55b01a9f76302a9f50300aaf60301aa61ffff97000200b4f70300aae0020190008c45f91ddbf297602241f9400100b4e8020190088d45f9010140f979313594a00000b4e10317aae2031faad9450694a00000b5e00315aae10316aae2031faa83b1f797f76342a9f55b41a9fd7bc3a8c0035fd6",
+            "c0035fd6fd7bbfa9200301b0006443f9dbdbf297280301b0086543f9000140f9fd7bc1a8c0035fd6400200b40c1040b99f190071eb0100540d4041f86e0e80d28e0ea0f22e0cc0f2ee0ce0f2bf010eeb010100540dc041b8ae0c80524e07a072bf010e6b6100005420008052c0035fd600008052c0035fd6fd7bbfa9e2ffff97e1031faa25926f94e80300aae7ffff971f00007100119f9afd7bc1a8c0035fd6691a01d03fa12339fe0f1ef861a2fb17fd7bbea9f30b00f9f30300aac00201f0002845f9aedbf2972a008052600e41f9400100b4c80201f0082945f9010140f9093235942a008052800000b408404039480000344a008052691a01d02aa12339e00313aaf30b40f9fd7bc2a8fe0f1ef82aa2fb17691a01d029a1633969000035082440f9c0035fd6fd7bbfa9d3ffff97e80300aafd7bc1a8c0035fd6fd7bbfa96e8afb9720010034e00a40f9b7ffff97691a01d029a163393f010071e9079f1a1f00096be0179f1afd7bc1a8c0035fd6fd7bbfa9e002019000c843f980dbf297e002019000ec42f97ddbf297e802019008c943f9000140f909e040b9a9000035b8dbf297e802019008c943f9000140f9085c40f9000140f9a00000b4e802019008ed42f9010140f9cf313594fd7bc1a8c0035fd6691a01d029a1633969000035fe57bea9828afb17fd7bbda9f35301a9f55b02a9f30300aaf40301aae00301aa8affff97c0030034e00314aac1008052e2031faa78f24894f50300aad5ffff97e00200b4e10315aae2031faa64b20194600200b4f60300aa748e00f972ffff97e10314aae2031faa7f916f94e0031faadc916f94691a01d029a163393f050071a1000054e0031faae10316aae2031faaa5edff97e00313aa5d89fb97f55b42a9f35341a9fd7bc3a8c0035fd6fd7bbea9f35301a9f30300aa78ffff97600100b4c1008052e2031faa53f24894e10300aae00313aae2031faa41b20194600000b4600a00f904000014e00313aae1031faac0b10194f35341a9fd7bc2a8c0035fd6fd7bbea9f35701a9d40a40f963ffff97800100b4c1008052e2031faa3ef24894f30300aa9bffff97c00000b4e10313aae2031faa2ab20194400000b4f40300aaf35741a9fd7bc2a8c0035fd6fd7bbda9f55b01a9f76302a9f50300aaf60301aa4effff97000200b4f70300aae0020190008c45f90adbf297602241f9400100b4e8020190088d45f9010140f966313594a00000b4e10317aae2031faac6450694a00000b5e00315aae10316aae2031faa70b1f797f76342a9f55b41a9fd7bc3a8c0035fd6",
         ),
         NativeSite(
             "SettingsSlice.HandleOnClickJukebox: music list",
@@ -77,10 +78,28 @@ private val SITES = linkedMapOf(
             "55fc0894",
         ),
         NativeSite(
+            "BaseRunnerSceneInfo.GetOrCreateFromScene: start in the saved stage",
+            "288c0a94880240f9f50300aae00308aa",
+            0,
+            "57da0894",
+        ),
+        NativeSite(
+            "MainRunnerSceneContext.GetThemeInfoToLoad: start in the saved stage",
+            "e6880a94881401b0087d42f9f40300aa",
+            0,
+            "15d70894",
+        ),
+        NativeSite(
+            "MainRunnerSceneContext.GetThemeInfoToLoad: saved stage over the scene info",
+            "d40a40f9d71240f9c86200910e000014",
+            0,
+            "36d70894",
+        ),
+        NativeSite(
             "SettingsSlice.OnPrepare: show the stage in the country row",
             "b415fc97d42b00b4220340f9e10300aa",
             0,
-            "18640494",
+            "2b640494",
         ),
     ),
 )
