@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "patches": [
     {
       "name": "Attack Hole Free IAP",
@@ -568,7 +568,7 @@
     },
     {
       "name": "Subway Surfers Stage Selector",
-      "description": "Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. Stages that are not built into the APK download from SYBO's CDN when first picked.",
+      "description": "Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. The main menu's free Token Box button becomes a guard picker: the guard (and dog) of the chosen stage chases you on every stage. Stages that are not built into the APK download from SYBO's CDN when first picked.",
       "default": true,
       "dependencies": [
         "RawResourcePatch"
