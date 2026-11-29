@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/Huskydude422/morphe-patches/compare/v1.3.0...v1.4.0) (2026-11-29)
+
+### ✨ New Features
+
+* backport stages and boombox music, add a stage selector in Settings ([533bc98](https://github.com/Huskydude422/morphe-patches/commit/533bc980099f7d9ed6c38d96e3041b2d8c8a81f5))
+
 ## [1.3.0](https://github.com/Huskydude422/morphe-patches/compare/v1.2.0...v1.3.0) (2026-11-29)
 
 ### ✨ New Features

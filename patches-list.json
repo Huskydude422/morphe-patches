@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "patches": [
     {
       "name": "Attack Hole Free IAP",
@@ -310,6 +310,136 @@
       ]
     },
     {
+      "name": "Subway Surfers Backport Music",
+      "description": "Adds the boombox songs of a newer version of Subway Surfers to the boombox in Settings: their Addressables entries and any song bundles shipped inside the newer APK. Needs the newer APK as the donor.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "donorApk",
+          "title": "Donor APK",
+          "description": "Path to a newer Subway Surfers APK (.apk, or a split bundle .apks/.xapk/.apkm, or an extracted APK folder). Can be the same file as for Backport Characters.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "remoteBundlesDir",
+          "title": "Downloaded bundles folder",
+          "description": "Optional. Folder of the donor's remote bundles, either as .bundle files or as a UnityCache \"Shared\" folder copied from a device running the newer version. Bundles found there are put inside the APK; the rest are downloaded from SYBO's CDN at runtime.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "updateLocalization",
+          "title": "Use the donor's text",
+          "description": "Use the donor's localization tables so the new song titles show up.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Subway Surfers Backport Stages",
+      "description": "Adds the stages (world tour cities) of a newer version of Subway Surfers: their gamedata, their Addressables entries and the theme bundles shipped inside the newer APK, with each stage's own song. Pick a stage with Stage Selector. Needs the newer APK as the donor.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "donorApk",
+          "title": "Donor APK",
+          "description": "Path to a newer Subway Surfers APK (.apk, or a split bundle .apks/.xapk/.apkm, or an extracted APK folder). Can be the same file as for Backport Characters.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "stages",
+          "title": "Stages",
+          "description": "Comma-separated city ids from the donor's cities.json (for example \"osaka,rome\"), or \"all\" for every stage this version does not have.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "all",
+          "values": null
+        },
+        {
+          "key": "builtinOverRemote",
+          "title": "Prefer the donor's built-in stages",
+          "description": "For stages this version would download (for example Las Vegas), use the copy built into the donor APK instead, so they also work offline.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "remoteBundlesDir",
+          "title": "Downloaded bundles folder",
+          "description": "Optional. Folder of the donor's remote bundles, either as .bundle files or as a UnityCache \"Shared\" folder copied from a device running the newer version. Bundles found there are put inside the APK; the rest are downloaded from SYBO's CDN at runtime.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "updateLocalization",
+          "title": "Use the donor's text",
+          "description": "Use the donor's localization tables so the new stage names show up.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Subway Surfers Built-in Gamedata Only",
       "description": "Stops the game from downloading gamedata (characters, products, events) from SYBO's servers, so the gamedata inside the APK, including anything other patches changed, is what the game uses. Character and board bundles still download from SYBO's CDN as usual.",
       "default": true,
@@ -435,6 +565,44 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Subway Surfers Stage Selector",
+      "description": "Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. Stages that are not built into the APK download from SYBO's CDN when first picked.",
+      "default": true,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "builtinOnly",
+          "title": "Only built-in stages",
+          "description": "List only the stages whose theme is inside the APK, so every entry works offline.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Subway Surfers Unlock All Items",

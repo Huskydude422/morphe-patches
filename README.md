@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;12 patches total
+> **[v1.4.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
 <details open>
 <summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -30,7 +30,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -42,10 +42,13 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 |----------|----------------|-----------|
 | [Subway Surfers Backport Boards and Profile Items](#subway-surfers-backport-boards-and-profile-items) | Adds hoverboards (with their upgrades), profile portraits and profile frames from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Boards<br>• Profile portraits and frames<br>• Also add new board upgrades<br>• Show in the board screen<br>• Downloaded bundles folder<br>• Use the donor's text |
 | [Subway Surfers Backport Characters](#subway-surfers-backport-characters) | Adds characters from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Characters<br>• Downloaded bundles folder<br>• Use the donor's text<br>• Show in the character screen<br>• Also add new outfits (experimental) |
+| [Subway Surfers Backport Music](#subway-surfers-backport-music) | Adds the boombox songs of a newer version of Subway Surfers to the boombox in Settings: their Addressables entries and any song bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Downloaded bundles folder<br>• Use the donor's text |
+| [Subway Surfers Backport Stages](#subway-surfers-backport-stages) | Adds the stages (world tour cities) of a newer version of Subway Surfers: their gamedata, their Addressables entries and the theme bundles shipped inside the newer APK, with each stage's own song. Pick a stage with Stage Selector. Needs the newer APK as the donor. | • Donor APK<br>• Stages<br>• Prefer the donor's built-in stages<br>• Downloaded bundles folder<br>• Use the donor's text |
 | [Subway Surfers Built-in Gamedata Only](#subway-surfers-built-in-gamedata-only) | Stops the game from downloading gamedata (characters, products, events) from SYBO's servers, so the gamedata inside the APK, including anything other patches changed, is what the game uses. Character and board bundles still download from SYBO's CDN as usual. |  |
 | [Subway Surfers Free IAP](#subway-surfers-free-iap) | Coins, keys and shop items are granted instantly and free without Google Play billing. |  |
 | [Subway Surfers Instant Rewarded Ads](#subway-surfers-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video, and ad availability is forced ready so shop ad offers work without the ad SDK. Interstitial and banner ads are untouched. |  |
 | [Subway Surfers Remove Ads](#subway-surfers-remove-ads) | Removes interstitial and banner ads. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
+| [Subway Surfers Stage Selector](#subway-surfers-stage-selector) | Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. Stages that are not built into the APK download from SYBO's CDN when first picked. | • Only built-in stages |
 | [Subway Surfers Unlock All Items](#subway-surfers-unlock-all-items) | Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build. |  |
 
 </details>
