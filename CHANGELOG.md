@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/Huskydude422/morphe-patches/compare/v1.4.1...v1.5.0) (2026-11-29)
+
+### ✨ New Features
+
+* guard picker on the main menu token box button ([4c124c5](https://github.com/Huskydude422/morphe-patches/commit/4c124c51742a692f3a40177e377215d218730b7b))
+
 ## [1.4.1](https://github.com/Huskydude422/morphe-patches/compare/v1.4.0...v1.4.1) (2026-11-29)
 
 ### 🐛 Bug Fixes
