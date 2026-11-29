@@ -218,30 +218,35 @@ internal class AddressablesImporter(
         pinLocalCatalog()
     }
 
-    /**
-     * The main catalog location depends on the remote catalog hash, so Addressables would replace this
-     * catalog with SYBO's remote one whenever that hash changes. Dropping the dependency keeps the
-     * patched catalog in use. Remote bundles (sybo://...) still download as before.
-     */
-    private fun pinLocalCatalog() {
-        val bytes = target.read(SETTINGS) ?: return
-        val settings = JsonParser.parseString(bytes.decodeToString()).asJsonObject
-        var changed = false
-        for (loc in settings.getAsJsonArray("m_CatalogLocations")) {
-            val o = loc.asJsonObject
-            if (o.getAsJsonArray("m_Keys")?.any { it.asString == "AddressablesMainContentCatalog" } == true &&
-                (o.getAsJsonArray("m_Dependencies")?.size() ?: 0) > 0
-            ) {
-                o.add("m_Dependencies", JsonArray())
-                changed = true
-            }
-        }
-        if (changed) target.write(SETTINGS, GsonBuilder().serializeNulls().disableHtmlEscaping().create().toJson(settings).encodeToByteArray())
-    }
+    private fun pinLocalCatalog() = pinLocalCatalog(target)
 
     companion object {
         const val CATALOG = "assets/aa/catalog.json"
         const val SETTINGS = "assets/aa/settings.json"
         private const val CACHED = "file:"
     }
+}
+
+/**
+ * The main catalog location depends on the remote catalog hash, so Addressables would replace the patched
+ * catalog with SYBO's remote one whenever that hash changes. Dropping the dependency keeps the patched catalog
+ * in use. Remote bundles (sybo://...) still download as before.
+ */
+internal fun pinLocalCatalog(target: ApkFiles) {
+    val bytes = target.read(AddressablesImporter.SETTINGS) ?: return
+    val settings = JsonParser.parseString(bytes.decodeToString()).asJsonObject
+    var changed = false
+    for (loc in settings.getAsJsonArray("m_CatalogLocations")) {
+        val o = loc.asJsonObject
+        if (o.getAsJsonArray("m_Keys")?.any { it.asString == "AddressablesMainContentCatalog" } == true &&
+            (o.getAsJsonArray("m_Dependencies")?.size() ?: 0) > 0
+        ) {
+            o.add("m_Dependencies", JsonArray())
+            changed = true
+        }
+    }
+    if (changed) target.write(
+        AddressablesImporter.SETTINGS,
+        GsonBuilder().serializeNulls().disableHtmlEscaping().create().toJson(settings).encodeToByteArray(),
+    )
 }
