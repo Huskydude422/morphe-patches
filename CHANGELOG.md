@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Huskydude422/morphe-patches/compare/v1.5.0...v1.6.0) (2026-11-29)
+
+### ✨ New Features
+
+* playable officer surfer (experimental) ([242b8bf](https://github.com/Huskydude422/morphe-patches/commit/242b8bfa46b4917a8ef67948b9dbc5dd208367f0))
+
 ## [1.5.0](https://github.com/Huskydude422/morphe-patches/compare/v1.4.1...v1.5.0) (2026-11-29)
 
 ### ✨ New Features
