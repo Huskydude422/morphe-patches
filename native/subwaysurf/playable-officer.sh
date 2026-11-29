@@ -14,7 +14,11 @@ ld.lld -m aarch64linux -Ttext=0x1cbc204 -e _start --defsym=GUARD_KEY=$GUARD_KEY 
   --defsym=GET_GO=0x38a3dcc --defsym=DESTROY=0x38ab870 --defsym=SETREN=0x1ee52a0 --defsym=INSTANTIATE=0x21d9bd8 \
   --defsym=SETNAME=0x38aade4 --defsym=SETVISUALS=0x1a6a114 --defsym=SET_LOCALPOS=0x38b01c8 \
   --defsym=RENDER_EN=0x3877554 --defsym=SETACTIVE=0x38a6dd4 --defsym=SHADOW_VIS=0x1ef2dec \
-  --defsym=ASSIGN=0x1ee79c8 --defsym=RELOAD_CONT=0x1ee7890 \
+  --defsym=ASSIGN=0x1ee79c8 --defsym=RELOAD_CONT=0x1ee7890 --defsym=GET_PARENT=0x38b0e70 --defsym=GETTYPE=0x30cab70 \
+  --defsym=GETCOMPINCHILDREN=0x38a4014 --defsym=A_SETTRIGGER=0x38549d8 --defsym=A_SETTRIGGER_C=0x38549dc \
+  --defsym=A_RESETTRIGGER=0x3854ae8 --defsym=A_RESETTRIGGER_C=0x3854aec --defsym=A_SETBOOL=0x3854658 \
+  --defsym=A_SETBOOL_C=0x385465c --defsym=A_SETINT=0x38548b8 --defsym=A_SETINT_C=0x38548bc \
+  --defsym=A_SETFLOAT=0x3854320 --defsym=A_SETFLOAT_C=0x3854324 \
   /tmp/playable-officer.o -o /tmp/playable-officer.elf
 llvm-objcopy -O binary --only-section=.text /tmp/playable-officer.elf /tmp/playable-officer.bin
 llvm-nm /tmp/playable-officer.elf | grep " t " | sort

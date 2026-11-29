@@ -7,6 +7,7 @@
 //   GOT_INST   0x3d17df0  method slot of Object.Instantiate<ChaserGraphics>(original, parent) (INSTANTIATE 0x21d9bd8)
 //   SETVISUALS 0x1a6a114  ChaserGraphics.SetVisuals; SETREN 0x1ee52a0 CharacterGraphics.SetRenderersEnabled
 //   ASSIGN     0x1ee79c8  CharacterGraphicsController.AssignCharacterOutfit; RELOAD_CONT 0x1ee7890 ReloadCharacter+4
+//   A_SET*     Animator.Set{Trigger,Bool,Integer,Float}ID / ResetTriggerID; *_C = their second instruction
 //   GUARD_KEY  guard_key in stage-selector.s; the others are Unity engine methods (Transform.Find, Object.Destroy...)
     .text
     .globl _start
@@ -256,3 +257,66 @@ ren_hook:
 9:  ldp x0, x8, [sp, #0x10]
     ldp x29, x30, [sp], #0x20
     ret
+
+// x0 = the officer's Animator when Animator x0 belongs to the player's model that carries the officer, else null
+officer_anim:
+    stp x29, x30, [sp, #-0x20]!
+    stp x19, x20, [sp, #0x10]
+    mov x19, x0
+    mov x1, xzr
+    bl GET_TRANSFORM
+    cbz x0, 8f
+    mov x20, x0
+    bl find_officer
+    cbnz x0, 1f
+    mov x0, x20
+    mov x1, xzr
+    bl GET_PARENT
+    cbz x0, 8f
+    bl find_officer
+    cbz x0, 8f
+1:  mov x20, x0
+    mov x0, x19
+    bl GETTYPE                            // typeof(Animator), from the player's own
+    mov x1, x0
+    mov x0, x20
+    mov w2, #0
+    mov x3, xzr
+    bl GETCOMPINCHILDREN
+    cmp x0, x19
+    b.ne 9f
+8:  mov x0, xzr
+9:  ldp x19, x20, [sp, #0x10]
+    ldp x29, x30, [sp], #0x20
+    ret
+
+// Animator.Set<X>ID(this, id, value) entries: when the player's animator gets a parameter, so does the officer's
+.macro MIRROR name, target, cont, first
+\name:
+    adrp x9, FL_OFF
+    ldrb w9, [x9, :lo12:FL_OFF]
+    cbz w9, 2f
+    stp x29, x30, [sp, #-0x40]!
+    stp x0, x1, [sp, #0x10]
+    stp x2, x3, [sp, #0x20]
+    str d0, [sp, #0x30]
+    bl officer_anim
+    cbz x0, 1f
+    ldr x1, [sp, #0x18]
+    ldr x2, [sp, #0x20]
+    ldr x3, [sp, #0x28]
+    ldr d0, [sp, #0x30]
+    bl \target
+1:  ldp x0, x1, [sp, #0x10]
+    ldp x2, x3, [sp, #0x20]
+    ldr d0, [sp, #0x30]
+    ldp x29, x30, [sp], #0x40
+2:  \first
+    b \cont
+.endm
+
+    MIRROR mirror_trigger, A_SETTRIGGER, A_SETTRIGGER_C, "stp x30, x21, [sp, #-0x20]!"
+    MIRROR mirror_reset, A_RESETTRIGGER, A_RESETTRIGGER_C, "stp x30, x21, [sp, #-0x20]!"
+    MIRROR mirror_bool, A_SETBOOL, A_SETBOOL_C, "str x30, [sp, #-0x30]!"
+    MIRROR mirror_int, A_SETINT, A_SETINT_C, "str x30, [sp, #-0x30]!"
+    MIRROR mirror_float, A_SETFLOAT, A_SETFLOAT_C, "str d8, [sp, #-0x30]!"
