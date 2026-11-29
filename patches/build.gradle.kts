@@ -2,7 +2,7 @@ group = "legendsciber"
 
 patches {
     about {
-        name = "legendsciber's Patches"
+        name = "Fork of legendsciber's Patches"
         description = "Morphe patches by legendsciber"
         source = "https://github.com/legendsciber/morphe-patches"
         author = "legendsciber"

@@ -36,7 +36,7 @@ git commit -m "feat: Hill Climb Racing patches (initial release)" || true
 
 gh repo create "$GH_USER/$REPO_NAME" \
     --public \
-    --description "legendsciber's Patches - Morphe patches" \
+    --description "Fork of legendsciber's Patches - Morphe patches" \
     --source . --remote=origin --push
 
 echo "Tamamlandi: https://github.com/$GH_USER/$REPO_NAME (public)"

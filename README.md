@@ -1,4 +1,4 @@
-# 🧩 legendsciber's Patches
+# 🧩 Fork of legendsciber's Patches
 
 Morphe Patches repository by legendsciber.
 
@@ -69,4 +69,4 @@ you can follow the [Morphe documentation](https://github.com/MorpheApp/morphe-do
 
 ## 📜 License
 
-legendsciber's Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Fork of legendsciber's Patches is licensed under the [GNU General Public License v3.0](LICENSE)
