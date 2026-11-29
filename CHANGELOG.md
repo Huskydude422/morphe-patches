@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/Huskydude422/morphe-patches/compare/v1.4.0...v1.4.1) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* start in the selected stage after a restart ([a549985](https://github.com/Huskydude422/morphe-patches/commit/a549985ee9c528e965a25955bf53b552675abf65))
+
 ## [1.4.0](https://github.com/Huskydude422/morphe-patches/compare/v1.3.0...v1.4.0) (2026-11-29)
 
 ### ✨ New Features
