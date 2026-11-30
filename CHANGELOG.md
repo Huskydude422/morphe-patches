@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/Huskydude422/morphe-patches/compare/v1.6.2...v1.7.0) (2026-11-30)
+
+### ✨ New Features
+
+* Brave patches, updated for Brave Beta 1.101.58, plus a Brave Chrome-like look patch ([c89ef25](https://github.com/Huskydude422/morphe-patches/commit/c89ef2509feaf1b0766013c6a8e95f31274af025))
+
 ## [1.6.2](https://github.com/Huskydude422/morphe-patches/compare/v1.6.1...v1.6.2) (2026-11-29)
 
 ### 🐛 Bug Fixes
