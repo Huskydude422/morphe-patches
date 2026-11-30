@@ -1,5 +1,5 @@
 [versions]
-morphe-patcher = "1.5.2"
+morphe-patcher = "1.15.0"
 morphe-patches-library = "1.4.1"
 #noinspection GradleDependency
 smali = "d92701d947"
