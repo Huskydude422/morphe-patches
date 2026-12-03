@@ -132,3 +132,5 @@ local.properties
 .direnv
 apk
 apk_unpacked
+/patches/src/main/kotlin/app/morphe/patches/messages
+extensions/extension/src/main/java/app/morphe/extension/messages/LineageColors.java
