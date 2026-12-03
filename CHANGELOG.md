@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/Huskydude422/morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-02)
+
+### ✨ New Features
+
+* google photos ([965927e](https://github.com/Huskydude422/morphe-patches/commit/965927e9bac33974deded515845ff41e45f2ddf2))
+
 ## [1.7.0](https://github.com/Huskydude422/morphe-patches/compare/v1.6.2...v1.7.0) (2026-11-30)
 
 ### ✨ New Features
