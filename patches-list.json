@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -32,6 +32,119 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "AOSP SystemUI plug-in blocker",
+      "description": "Turns the old \"System UI Plug-in\" into a clean blocker: pick which HyperOS SystemUI plug-ins to block so SystemUI falls back to AOSP (volume panel and power menu by default). Focus notifications are no longer blocked, which fixes HyperIsland.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.aosp.mod",
+          "name": "System UI Plug-in (AOSP mod)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3DDC84",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0",
+              "versionCodes": {
+                "ARM64_V8A": 10,
+                "ARMEABI_V7A": 10,
+                "X86_64": 10,
+                "X86": 10
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blockVolume",
+          "title": "AOSP volume panel",
+          "description": "Block Xiaomi's volume dialog plug-in so SystemUI shows the AOSP volume panel.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "blockPowerMenu",
+          "title": "AOSP power menu",
+          "description": "Block Xiaomi's power menu plug-in so SystemUI shows the AOSP power menu.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "blockControlCenter",
+          "title": "Block the control center plug-in (experimental)",
+          "description": "The old app blocked this. HyperOS then uses whatever control center or quick settings fallback is built into SystemUI. It may change nothing, or it may break the control center.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockQsTiles",
+          "title": "Block Xiaomi's extra quick settings tiles",
+          "description": "The old app blocked this, which removes Xiaomi-only tiles (e.g. wireless charging, hearing assist).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockMiPlay",
+          "title": "Block MiPlay media output",
+          "description": "The old app blocked this, which removes Xiaomi's MiPlay / media output panel.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockFocusNotifications",
+          "title": "Block focus notifications (breaks HyperIsland)",
+          "description": "The old app blocked this. That is what breaks HyperIsland / focus notifications for apps that use them. Leave off.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockUnimportantNotifications",
+          "title": "Block the unimportant-notification filter",
+          "description": "The old app blocked this.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockNotificationStats",
+          "title": "Block notification statistics",
+          "description": "The old app blocked this. Only affects Xiaomi's notification analytics.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "installAsNormalApp",
+          "title": "Install as a normal app",
+          "description": "Drop android.uid.system and the platform permissions the old app re-declared, so the blocker installs without a signature-check bypass. A blocker only has to be found, not loaded. Turn off only if your ROM hides normal apps' services from SystemUI.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Attack Hole Free IAP",

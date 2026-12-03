@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v1.9.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.9.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total
 <details open>
 <summary>📦 Google Photos&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -28,6 +28,21 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Fix DCIM folder classification](#fix-dcim-folder-classification) | Prevents non-Camera DCIM folders from being grouped as Camera. |  |
 | [GmsCore support](#gmscore-support) | Adds MicroG/GmsCore support metadata for Google Photos. |  |
 | [Spoof features](#spoof-features) | Spoofs selectable Pixel Photos build and feature flags. | • Pixel profile<br>• Android version<br>• Override ROM feature levels |
+
+</details>
+
+<details open>
+<summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AOSP SystemUI plug-in blocker](#aosp-systemui-plug-in-blocker) | Turns the old "System UI Plug-in" into a clean blocker: pick which HyperOS SystemUI plug-ins to block so SystemUI falls back to AOSP (volume panel and power menu by default). Focus notifications are no longer blocked, which fixes HyperIsland. | • AOSP volume panel<br>• AOSP power menu<br>• Block the control center plug-in (experimental)<br>• Block Xiaomi's extra quick settings tiles<br>• Block MiPlay media output<br>• Block focus notifications (breaks HyperIsland)<br>• Block the unimportant-notification filter<br>• Block notification statistics<br>• Install as a normal app |
 
 </details>
 

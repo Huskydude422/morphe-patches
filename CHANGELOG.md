@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/Huskydude422/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-03)
+
+### ✨ New Features
+
+* AOSP SystemUI plug-in blocker that keeps HyperIsland working ([cceb50d](https://github.com/Huskydude422/morphe-patches/commit/cceb50d2b8bd17880aecb1f4bba9697450df058d))
+
 ## [1.8.0](https://github.com/Huskydude422/morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-02)
 
 ### ✨ New Features
