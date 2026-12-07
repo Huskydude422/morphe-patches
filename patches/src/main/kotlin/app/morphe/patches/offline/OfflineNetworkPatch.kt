@@ -43,6 +43,12 @@ import org.w3c.dom.Element
  *      (DNS + HTTP pings) always stores and reports IsInternetAvailable = true and
  *      CurrentNetworkStatus = ConnectedToWIFI (1).
  *    - Attack Hole: ConnectivityManager.SetNetworkState (the "no connection" panel) always gets true.
+ *
+ * Subway Surfers games, "Online when available" (default on): steps 1 and 2 are skipped, so the
+ * permissions and Android's real connection state stay, and the game can still reach SYBO's CDN to
+ * download content whenever the device really is online. Step 3 still applies: the game's own
+ * check always says "online", so nothing is locked behind an offline popup when the device has no
+ * connection (requests simply fail quietly then).
  */
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/offline/OfflineNetwork;"
@@ -60,6 +66,12 @@ private val NETWORK_PERMISSIONS = setOf(
 private val NETWORK_STATE_PERMISSIONS = setOf(
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.ACCESS_WIFI_STATE",
+)
+
+/** Packages where "Online when available" applies. */
+private val ONLINE_WHEN_AVAILABLE_PACKAGES = setOf(
+    COMPATIBILITY_SUBWAYSURF.packageName,
+    COMPATIBILITY_SUBWAYSURF_CITY.packageName,
 )
 
 private val PERMISSION_TAGS = setOf("uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m")
@@ -176,11 +188,18 @@ private val offlineNetworkResourcePatch: ResourcePatch = resourcePatch(
     compatibleWith(*COMPATIBILITIES)
 
     execute {
+        val packageName = packageMetadata.packageName
         val keepState = offlineNetworkPatch.options["keepNetworkStatePermissions"].value == true
-        val remove = if (keepState) NETWORK_PERMISSIONS else NETWORK_PERMISSIONS + NETWORK_STATE_PERMISSIONS
+        val onlineWhenAvailable = packageName in ONLINE_WHEN_AVAILABLE_PACKAGES &&
+            offlineNetworkPatch.options["onlineWhenAvailable"].value != false
+        val remove = when {
+            onlineWhenAvailable -> emptySet()
+            keepState -> NETWORK_PERMISSIONS
+            else -> NETWORK_PERMISSIONS + NETWORK_STATE_PERMISSIONS
+        }
 
         val removed = mutableListOf<String>()
-        document("AndroidManifest.xml").use { document ->
+        if (remove.isNotEmpty()) document("AndroidManifest.xml").use { document ->
             val manifest = document.documentElement
             val nodes = manifest.childNodes
             (0 until nodes.length).map { nodes.item(it) }
@@ -192,13 +211,13 @@ private val offlineNetworkResourcePatch: ResourcePatch = resourcePatch(
                 }
         }
 
-        val packageName = packageMetadata.packageName
         val sites = NATIVE_SITES[packageName]
         val lib = get(LIB)
         val version = if (sites != null && lib.isFile) applyNativeSites(lib, sites) else null
 
         println(
-            "[Offline network] $packageName: removed ${removed.distinct().joinToString()}" +
+            "[Offline network] $packageName: " +
+                (if (onlineWhenAvailable) "online when available, permissions kept" else "removed ${removed.distinct().joinToString()}") +
                 (version?.let { "; patched the game's connection check ($it)" } ?: ""),
         )
     }
@@ -211,7 +230,9 @@ val offlineNetworkPatch: BytecodePatch = bytecodePatch(
         "the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity " +
         "and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's " +
         "internet reachability, and the games' own server pings. Online-only content (downloads, events, " +
-        "cloud save, ads) still cannot load.",
+        "cloud save, ads) still cannot load. For the Subway Surfers games, \"Online when available\" (on by " +
+        "default) keeps the internet so CDN downloads still work while online, and only makes the game " +
+        "always think it is online so it keeps playing when the device is offline.",
     default = false,
 ) {
     compatibleWith(*COMPATIBILITIES)
@@ -228,7 +249,23 @@ val offlineNetworkPatch: BytecodePatch = bytecodePatch(
         required = false,
     )
 
+    booleanOption(
+        key = "onlineWhenAvailable",
+        default = true,
+        title = "Online when available (Subway Surfers)",
+        description = "Subway Surfers and Subway Surfers City only: keep the network permissions and the real " +
+            "connection state, so content still downloads from SYBO's CDN while the device is online. The " +
+            "game's own connection check still always says online, so it plays offline without offline " +
+            "popups. Turn off to block the internet completely, as for the other apps.",
+        required = false,
+    )
+
     execute {
+        if (packageMetadata.packageName in ONLINE_WHEN_AVAILABLE_PACKAGES && onlineWhenAvailableOption()) {
+            println("[Offline network] online when available: Android's connectivity APIs left untouched")
+            return@execute
+        }
+
         var redirected = 0
         classDefForEach { classDef ->
             if (classDef.type.startsWith("Lapp/morphe/extension/")) return@classDefForEach
@@ -267,6 +304,8 @@ val offlineNetworkPatch: BytecodePatch = bytecodePatch(
         println("[Offline network] redirected $redirected network check call(s)")
     }
 }
+
+private fun onlineWhenAvailableOption() = offlineNetworkPatch.options["onlineWhenAvailable"].value != false
 
 private fun Method.callsRedirected() = instructionsOrNull?.any { it.redirectedCall() != null } == true
 
