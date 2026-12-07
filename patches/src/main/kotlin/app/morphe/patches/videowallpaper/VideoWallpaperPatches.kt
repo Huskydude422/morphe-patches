@@ -1,6 +1,7 @@
 package app.morphe.patches.videowallpaper
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.ApkFileType
@@ -24,6 +25,10 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
  * The list is filled from Play Billing, so the contains() result is forced to true instead.
  *
  * The app ships no ad SDK (only Firebase Analytics), so there are no ads to remove.
+ *
+ * The rating prompt is a bundled "RatingDialog" (shown from MainActivity.onCreate once the session
+ * counter reaches its threshold). Its show() returns at once, so the dialog never appears; the session
+ * counter is not touched either.
  */
 
 private const val PREMIUM_PRODUCT = "com.koncius.video.wallpaper.purchase"
@@ -80,5 +85,26 @@ val videoWallpaperUnlockPremiumPatch = bytecodePatch(
             }
             if (patched == 0) throw PatchException("Premium check not found")
         }
+    }
+}
+
+/** RatingDialog.show(): the only method reading both of its preference keys. */
+private val RatingDialogShowFingerprint = Fingerprint(
+    name = "show",
+    returnType = "V",
+    parameters = listOf(),
+    strings = listOf("show_never", "session_count"),
+)
+
+@Suppress("unused")
+val videoWallpaperRemoveRatePromptPatch = bytecodePatch(
+    name = "Remove rate prompt",
+    description = "The app never asks you to rate it.",
+    default = true,
+) {
+    compatibleWith(VIDEO_WALLPAPER_COMPATIBILITY)
+
+    execute {
+        RatingDialogShowFingerprint.method.addInstructions(0, "return-void")
     }
 }
