@@ -1,3 +1,9 @@
+## [1.12.1](https://github.com/Huskydude422/morphe-patches/compare/v1.12.0...v1.12.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* Brave patches work on Brave Beta 1.102.61 and accept any Brave Beta version ([0a58b56](https://github.com/Huskydude422/morphe-patches/commit/0a58b56caf72a33fa6f6ec55b8ee9f17b8774cf3))
+
 ## [1.12.0](https://github.com/Huskydude422/morphe-patches/compare/v1.11.1...v1.12.0) (2026-12-07)
 
 ### ✨ New Features

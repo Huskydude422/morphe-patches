@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -324,12 +324,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -458,12 +465,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -564,12 +578,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -626,12 +647,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -705,12 +733,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -834,12 +869,19 @@
           "packageName": "com.brave.browser_beta",
           "name": "Brave Beta",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKM",
           "appIconColor": "#FF4500",
           "signatures": null,
           "targets": [
             {
-              "version": "1.101.58",
+              "version": "1.102.61",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
