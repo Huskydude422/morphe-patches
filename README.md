@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.10.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total
+> **[v1.11.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;55 patches total
 <details open>
 <summary>📦 Google Photos&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -47,7 +47,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 Attack Hole&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -62,6 +62,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Attack Hole Remove Ads](#attack-hole-remove-ads) | Removes interstitial and banner ads and counts No Ads as bought. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
 | [Attack Hole Unlock All Items](#attack-hole-unlock-all-items) | Owns every hole skin and weapon skin, on new and existing saves. Meant for this offline build. |  |
 | [Attack Hole VIP](#attack-hole-vip) | Makes the VIP subscription always active, with its VIP-only skins and perks. |  |
+| [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. | • Keep network-state permissions |
 
 </details>
 
@@ -116,23 +117,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Lively Wallpapers&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 5.9 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Remove ads](#remove-ads) | Stops AdMob from starting and never loads or shows the app-open and interstitial ads. |  |
-| [Unlock VIP](#unlock-vip) | Unlocks Forever VIP: every VIP wallpaper and setting, no "Unpaid version" bar. Purchases, restore and exchange codes are not needed. |  |
-
-</details>
-
-<details open>
-<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
+<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;12 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -142,6 +127,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. | • Keep network-state permissions |
 | [Subway Surfers Backport Boards and Profile Items](#subway-surfers-backport-boards-and-profile-items) | Adds hoverboards (with their upgrades), profile portraits and profile frames from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Boards<br>• Profile portraits and frames<br>• Also add new board upgrades<br>• Show in the board screen<br>• Downloaded bundles folder<br>• Use the donor's text |
 | [Subway Surfers Backport Characters](#subway-surfers-backport-characters) | Adds characters from a newer version of Subway Surfers: their gamedata and shop products, their Addressables entries and the bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Characters<br>• Downloaded bundles folder<br>• Use the donor's text<br>• Show in the character screen<br>• Also add new outfits (experimental) |
 | [Subway Surfers Backport Music](#subway-surfers-backport-music) | Adds the boombox songs of a newer version of Subway Surfers to the boombox in Settings: their Addressables entries and any song bundles shipped inside the newer APK. Needs the newer APK as the donor. | • Donor APK<br>• Downloaded bundles folder<br>• Use the donor's text |
@@ -157,7 +143,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Subway Surfers City&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<summary>📦 Subway Surfers City&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -167,12 +153,45 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. | • Keep network-state permissions |
 | [Subway Surfers City Backport Skins](#subway-surfers-city-backport-skins) | Adds surfer skins from a newer Subway Surfers City (2.5.0, the last version on the same Unity version): their configs, gamedata and Addressables entries. The skins' models download from SYBO's CDN like the game's own remote skins. Use with Unlock All to own them. Needs the newer APK as the donor. | • Donor APK<br>• Skins<br>• Also skins that need a surfer's newer main bundle (experimental)<br>• Use the donor's text<br>• Downloaded bundles folder |
 | [Subway Surfers City Free IAP](#subway-surfers-city-free-iap) | Real-money shop items are granted instantly and free without Google Play billing. |  |
 | [Subway Surfers City Instant Rewarded Ads](#subway-surfers-city-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video or needing a connection. Interstitial ads are untouched. |  |
 | [Subway Surfers City Offline](#subway-surfers-city-offline) | Stops the game from checking for updates and from talking to SYBO's game servers: no "update required" prompt, the gamedata inside the APK is always used (including anything other patches changed), and login, cloud save and analytics are switched off. Downloadable content still comes from SYBO's CDN while online, and the game plays offline once it has it. | • Block the game server |
 | [Subway Surfers City Remove Ads](#subway-surfers-city-remove-ads) | Removes interstitial ads and never starts the ad SDK. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
 | [Subway Surfers City Unlock All](#subway-surfers-city-unlock-all) | Owns every surfer, surfer skin and board, on new and existing saves. Meant for this offline build. | • Include unreleased surfers |
+
+</details>
+
+<details open>
+<summary>📦 Video to Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.1.15 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. | • Keep network-state permissions |
+| [Unlock premium](#unlock-premium) | Unlocks the premium purchase: add as many video wallpapers as you like. |  |
+
+</details>
+
+<details open>
+<summary>📦 Lively Wallpapers&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 5.9 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove ads](#remove-ads) | Stops AdMob from starting and never loads or shows the app-open and interstitial ads. |  |
+| [Unlock VIP](#unlock-vip) | Unlocks Forever VIP: every VIP wallpaper and setting, no "Unpaid version" bar. Purchases, restore and exchange codes are not needed. |  |
 
 </details>
 

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1014,6 +1014,100 @@
       "options": []
     },
     {
+      "name": "Offline network",
+      "description": "Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load.",
+      "default": false,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.redlinegames.attackhole",
+          "name": "Attack Hole",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#7B1FA2",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.20",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.koncius.video.wallpaper",
+          "name": "Video to Wallpaper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF9090",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.15",
+              "versionCodes": {
+                "ARM64_V8A": 21,
+                "ARMEABI_V7A": 21,
+                "X86_64": 21,
+                "X86": 21
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keepNetworkStatePermissions",
+          "title": "Keep network-state permissions",
+          "description": "Keep ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE (internet stays blocked). Only turn this on if the app crashes at start: native libraries can query the real connectivity service, which throws without these permissions.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Remove ads",
       "description": "Stops AdMob from starting and never loads or shows the app-open and interstitial ads.",
       "default": true,
@@ -1905,6 +1999,37 @@
                 "ARMEABI_V7A": 48,
                 "X86_64": 48,
                 "X86": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks the premium purchase: add as many video wallpapers as you like.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.koncius.video.wallpaper",
+          "name": "Video to Wallpaper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF9090",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.15",
+              "versionCodes": {
+                "ARM64_V8A": 21,
+                "ARMEABI_V7A": 21,
+                "X86_64": 21,
+                "X86": 21
               },
               "isExperimental": false,
               "minSdk": null,
