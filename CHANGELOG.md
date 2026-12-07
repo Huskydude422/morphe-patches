@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/Huskydude422/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-07)
+
+### ✨ New Features
+
+* Video Wallpaper unlock premium and offline network patch ([2234b5b](https://github.com/Huskydude422/morphe-patches/commit/2234b5bc5cf2b77cbc9e6e8afa85a924ffecd66c))
+
 ## [1.10.0](https://github.com/Huskydude422/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-07)
 
 ### ✨ New Features
