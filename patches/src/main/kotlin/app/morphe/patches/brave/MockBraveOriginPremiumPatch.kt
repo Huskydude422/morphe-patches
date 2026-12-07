@@ -364,7 +364,56 @@ val braveOriginPatch = bytecodePatch(
             ),
         )
         val listenerPutIndex = b5Fingerprint.instructionMatches.first().index
-        b5Fingerprint.method.addInstructions(listenerPutIndex + 1, "return-void")
+        val b5Method = b5Fingerprint.method
+        // The switch preference is the object the listener is stored on.
+        val switchReg = b5Method
+            .getInstruction<TwoRegisterInstruction>(listenerPutIndex).registerB
+        val b5Registers = b5Method.implementation!!.registerCount
+        val b5ParamRegs = b5Method.parameterTypes.size + 1 // + this
+        val keyParamReg = b5Registers - b5ParamRegs + 1 // p1: the switch key
+        val scratch = (0 until b5Registers - b5ParamRegs).filter { it != switchReg }
+        if (scratch.size < 3) error("Brave Origin switch binder has too few registers")
+        val (rKey, rPrefs, rTmp) = scratch
+
+        // Skipping the native policy read left the switches showing only their XML
+        // default (ON) after every restart, even though the toggles the user turned
+        // off were saved. Restore each switch from the same SharedPreferences flag
+        // the listener writes and the gatekeepers read.
+        //
+        // TwoStatePreference.setChecked(Z) is R8-renamed; it is the only
+        // public final (Z)V declared directly on ChromeSwitchPreference's superclass.
+        val switchSuper = mutableClassDefBy(
+            "Lorg/chromium/components/browser_ui/settings/ChromeSwitchPreference;",
+        ).superclass ?: error("ChromeSwitchPreference has no superclass")
+        val setChecked = mutableClassDefBy(switchSuper).methods.filter {
+            it.returnType == "V" &&
+                it.parameterTypes.map { type -> type.toString() } == listOf("Z") &&
+                (it.accessFlags and 0x1) != 0
+        }.singleOrNull() ?: error("TwoStatePreference.setChecked not found in $switchSuper")
+
+        b5Method.addInstructionsWithLabels(
+            listenerPutIndex + 1,
+            """
+                if-eqz v$switchReg, :origin_restore_done
+                invoke-static {v$keyParamReg}, ${policyKeyMethod.definingClass}->${policyKeyMethod.name}(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object v$rKey
+                if-eqz v$rKey, :origin_restore_done
+                invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
+                move-result-object v$rPrefs
+                invoke-static {v$rPrefs}, Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+                move-result-object v$rPrefs
+                const-string v$rTmp, "$PREF_PREFIX"
+                invoke-virtual {v$rTmp, v$rKey}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object v$rKey
+                const/4 v$rTmp, 0x0
+                invoke-interface {v$rPrefs, v$rKey, v$rTmp}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+                move-result v$rTmp
+                xor-int/lit8 v$rTmp, v$rTmp, 0x1
+                invoke-virtual {v$switchReg, v$rTmp}, $switchSuper->${setChecked.name}(Z)V
+                :origin_restore_done
+                return-void
+            """,
+        )
 
         // ── 9. Gatekeeper patches: read SharedPreferences to enforce feature state ─────
         //
