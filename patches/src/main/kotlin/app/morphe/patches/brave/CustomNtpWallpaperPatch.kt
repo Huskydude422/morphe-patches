@@ -56,41 +56,33 @@ internal object CreateWallpaperFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"),
 )
 
-internal object CreateBrandedWallpaperFingerprint : Fingerprint(
-    definingClass = NTP_BACKGROUND_IMAGES_BRIDGE,
-    name = "createBrandedWallpaper",
-    returnType = WALLPAPER_MODEL,
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "I",
-        "I",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "I",
-    ),
+/** The ten parameters every Brave build so far starts the branded / takeover factory with. */
+private val TAKEOVER_WALLPAPER_PARAMETERS = listOf(
+    "Ljava/lang/String;",
+    "I",
+    "I",
+    "Ljava/lang/String;",
+    "Ljava/lang/String;",
+    "Z",
+    "Ljava/lang/String;",
+    "Ljava/lang/String;",
+    "Z",
+    "I",
 )
 
-/** 1.101.x renamed createBrandedWallpaper to createNewTabTakeoverWallpaper (same parameters). */
-internal object CreateNewTabTakeoverWallpaperFingerprint : Fingerprint(
+/**
+ * Branded / new-tab-takeover wallpaper factory. 1.101.x renamed createBrandedWallpaper to
+ * createNewTabTakeoverWallpaper and 1.102.x appended a boolean, so match either name and only
+ * the leading ten parameters (the ones the prologue rewrites keep their registers either way).
+ */
+internal object CreateTakeoverWallpaperFingerprint : Fingerprint(
     definingClass = NTP_BACKGROUND_IMAGES_BRIDGE,
-    name = "createNewTabTakeoverWallpaper",
     returnType = WALLPAPER_MODEL,
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "I",
-        "I",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "I",
-    ),
+    custom = { method, _ ->
+        method.name in setOf("createBrandedWallpaper", "createNewTabTakeoverWallpaper") &&
+            method.parameterTypes.map { it.toString() }.take(TAKEOVER_WALLPAPER_PARAMETERS.size) ==
+            TAKEOVER_WALLPAPER_PARAMETERS
+    },
 )
 
 /**
@@ -381,7 +373,7 @@ val customNtpWallpaperPatch: BytecodePatch = bytecodePatch(
                 packageMetadata.packageName.takeIf { it.isNotBlank() } ?: "com.brave.browser",
             ),
         )
-        (CreateBrandedWallpaperFingerprint.methodOrNull ?: CreateNewTabTakeoverWallpaperFingerprint.methodOrNull)?.addInstructions(
+        CreateTakeoverWallpaperFingerprint.methodOrNull?.addInstructions(
             0,
             forceCreateBrandedWallpaperParamsSmali(
                 packageMetadata.packageName.takeIf { it.isNotBlank() } ?: "com.brave.browser",
