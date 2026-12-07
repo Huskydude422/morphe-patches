@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/Huskydude422/morphe-patches/compare/v1.11.1...v1.12.0) (2026-12-07)
+
+### ✨ New Features
+
+* remove rate prompts in Subway Surfers, Subway Surfers City and Video Wallpaper ([d4548ac](https://github.com/Huskydude422/morphe-patches/commit/d4548ac8a24c08ab7df9d0bc1473235fad16791c))
+
 ## [1.11.1](https://github.com/Huskydude422/morphe-patches/compare/v1.11.0...v1.11.1) (2026-12-07)
 
 ### 🐛 Bug Fixes

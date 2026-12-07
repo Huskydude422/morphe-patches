@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.11.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.11.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;55 patches total
+> **[v1.12.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;58 patches total
 <details open>
 <summary>📦 Google Photos&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -117,7 +117,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;12 patches</summary>
+<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -137,13 +137,14 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Subway Surfers Instant Rewarded Ads](#subway-surfers-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video, and ad availability is forced ready so shop ad offers work without the ad SDK. Interstitial and banner ads are untouched. |  |
 | [Subway Surfers Playable Officer](#subway-surfers-playable-officer) | Experimental. Adds the officer (the guard who chases you) as a surfer. In runs he takes the place of a stand-in surfer's model, uses the guard look of the stage (or the one picked with the guard picker) and plays his own chase animations when you jump, roll and change lanes, while another officer still chases you. The character screen shows the stand-in. | • Stand-in surfer |
 | [Subway Surfers Remove Ads](#subway-surfers-remove-ads) | Removes interstitial and banner ads. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
+| [Subway Surfers Remove Rate Prompt](#subway-surfers-remove-rate-prompt) | The game never asks you to rate it. |  |
 | [Subway Surfers Stage Selector](#subway-surfers-stage-selector) | Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. The main menu's free Token Box button becomes a guard picker: the guard (and dog) of the chosen stage chases you on every stage. Stages that are not built into the APK download from SYBO's CDN when first picked. | • Only built-in stages |
 | [Subway Surfers Unlock All Items](#subway-surfers-unlock-all-items) | Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build. |  |
 
 </details>
 
 <details open>
-<summary>📦 Subway Surfers City&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<summary>📦 Subway Surfers City&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -159,12 +160,13 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Subway Surfers City Instant Rewarded Ads](#subway-surfers-city-instant-rewarded-ads) | Rewarded ad buttons grant their reward immediately without playing a video or needing a connection. Interstitial ads are untouched. |  |
 | [Subway Surfers City Offline](#subway-surfers-city-offline) | Stops the game from checking for updates and from talking to SYBO's game servers: no "update required" prompt, the gamedata inside the APK is always used (including anything other patches changed), and login, cloud save and analytics are switched off. Downloadable content still comes from SYBO's CDN while online, and the game plays offline once it has it. | • Block the game server |
 | [Subway Surfers City Remove Ads](#subway-surfers-city-remove-ads) | Removes interstitial ads and never starts the ad SDK. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
+| [Subway Surfers City Remove Rate Prompt](#subway-surfers-city-remove-rate-prompt) | The game never asks you to rate it. |  |
 | [Subway Surfers City Unlock All](#subway-surfers-city-unlock-all) | Owns every surfer, surfer skin and board, on new and existing saves. Meant for this offline build. | • Include unreleased surfers |
 
 </details>
 
 <details open>
-<summary>📦 Video to Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 Video to Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -175,6 +177,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. For the Subway Surfers games, "Online when available" (on by default) keeps the internet so CDN downloads still work while online, and only makes the game always think it is online so it keeps playing when the device is offline. | • Keep network-state permissions<br>• Online when available (Subway Surfers) |
+| [Remove rate prompt](#remove-rate-prompt) | The app never asks you to rate it. |  |
 | [Unlock premium](#unlock-premium) | Unlocks the premium purchase: add as many video wallpapers as you like. |  |
 
 </details>
