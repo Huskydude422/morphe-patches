@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.1",
+  "version": "1.12.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1148,6 +1148,37 @@
       "options": []
     },
     {
+      "name": "Remove rate prompt",
+      "description": "The app never asks you to rate it.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.koncius.video.wallpaper",
+          "name": "Video to Wallpaper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF9090",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.15",
+              "versionCodes": {
+                "ARM64_V8A": 21,
+                "ARMEABI_V7A": 21,
+                "X86_64": 21,
+                "X86": 21
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Spoof features",
       "description": "Spoofs selectable Pixel Photos build and feature flags.",
       "default": true,
@@ -1765,6 +1796,32 @@
       "options": []
     },
     {
+      "name": "Subway Surfers City Remove Rate Prompt",
+      "description": "The game never asks you to rate it.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.sybogames.subway.surfers.game",
+          "name": "Subway Surfers City",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Subway Surfers City Unlock All",
       "description": "Owns every surfer, surfer skin and board, on new and existing saves. Meant for this offline build.",
       "default": false,
@@ -1900,6 +1957,32 @@
       "dependencies": [
         "RawResourcePatch"
       ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Subway Surfers Remove Rate Prompt",
+      "description": "The game never asks you to rate it.",
+      "default": true,
+      "dependencies": [],
       "compatiblePackages": [
         {
           "packageName": "com.kiloo.subwaysurf",
