@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1014,6 +1014,37 @@
       "options": []
     },
     {
+      "name": "Remove ads",
+      "description": "Stops AdMob from starting and never loads or shows the app-open and interstitial ads.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.nuko.livewebwallpaper",
+          "name": "Lively Wallpapers",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#7C4DFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.9",
+              "versionCodes": {
+                "ARM64_V8A": 48,
+                "ARMEABI_V7A": 48,
+                "X86_64": 48,
+                "X86": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Spoof features",
       "description": "Spoofs selectable Pixel Photos build and feature flags.",
       "default": true,
@@ -1844,6 +1875,37 @@
             {
               "version": "3.42.2",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock VIP",
+      "description": "Unlocks Forever VIP: every VIP wallpaper and setting, no \"Unpaid version\" bar. Purchases, restore and exchange codes are not needed.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.nuko.livewebwallpaper",
+          "name": "Lively Wallpapers",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#7C4DFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.9",
+              "versionCodes": {
+                "ARM64_V8A": 48,
+                "ARMEABI_V7A": 48,
+                "X86_64": 48,
+                "X86": 48
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null

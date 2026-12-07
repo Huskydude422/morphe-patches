@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/Huskydude422/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-07)
+
+### ✨ New Features
+
+* web-wallpaper ([43545e8](https://github.com/Huskydude422/morphe-patches/commit/43545e81951ab2f3e8c8a8bed087000072b56c23))
+
 ## [1.9.0](https://github.com/Huskydude422/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-03)
 
 ### ✨ New Features
