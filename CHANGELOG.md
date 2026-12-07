@@ -1,3 +1,9 @@
+## [1.11.1](https://github.com/Huskydude422/morphe-patches/compare/v1.11.0...v1.11.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* soubway ([3c2cfab](https://github.com/Huskydude422/morphe-patches/commit/3c2cfab57d26a1f263413e0368b33822820467fa))
+
 ## [1.11.0](https://github.com/Huskydude422/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-07)
 
 ### ✨ New Features

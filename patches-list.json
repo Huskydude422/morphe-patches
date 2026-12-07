@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1015,7 +1015,7 @@
     },
     {
       "name": "Offline network",
-      "description": "Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load.",
+      "description": "Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. For the Subway Surfers games, \"Online when available\" (on by default) keeps the internet so CDN downloads still work while online, and only makes the game always think it is online so it keeps playing when the device is offline.",
       "default": false,
       "dependencies": [
         "ResourcePatch"
@@ -1103,6 +1103,15 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        },
+        {
+          "key": "onlineWhenAvailable",
+          "title": "Online when available (Subway Surfers)",
+          "description": "Subway Surfers and Subway Surfers City only: keep the network permissions and the real connection state, so content still downloads from SYBO's CDN while the device is online. The game's own connection check still always says online, so it plays offline without offline popups. Turn off to block the internet completely, as for the other apps.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
           "values": null
         }
       ]
