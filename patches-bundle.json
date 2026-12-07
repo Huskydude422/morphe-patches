@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-03T05:21:00",
-  "description": "## [1.9.0](https://github.com/Huskydude422/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-03)\n\n### ✨ New Features\n\n* AOSP SystemUI plug-in blocker that keeps HyperIsland working ([cceb50d](https://github.com/Huskydude422/morphe-patches/commit/cceb50d2b8bd17880aecb1f4bba9697450df058d))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.9.0/patches-1.9.0.mpp",
+  "created_at": "2026-12-07T06:23:20",
+  "description": "## [1.10.0](https://github.com/Huskydude422/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-07)\n\n### ✨ New Features\n\n* web-wallpaper ([43545e8](https://github.com/Huskydude422/morphe-patches/commit/43545e81951ab2f3e8c8a8bed087000072b56c23))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.10.0/patches-1.10.0.mpp",
   "signature_download_url": "",
-  "version": "1.9.0"
+  "version": "1.10.0"
 }
