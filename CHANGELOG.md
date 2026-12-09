@@ -1,3 +1,9 @@
+## [1.15.0](https://github.com/Huskydude422/morphe-patches/compare/v1.14.1...v1.15.0) (2026-12-09)
+
+### ✨ New Features
+
+* **mgc:** block BSG startup promo and WebView ads ([b9e7718](https://github.com/Huskydude422/morphe-patches/commit/b9e7718c106c2c7e11af6c654a5a264a2a76c733))
+
 ## [1.14.1](https://github.com/Huskydude422/morphe-patches/compare/v1.14.0...v1.14.1) (2026-12-09)
 
 ### 🐛 Bug Fixes
