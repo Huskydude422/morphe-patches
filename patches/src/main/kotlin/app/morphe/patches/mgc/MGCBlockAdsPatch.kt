@@ -1,61 +1,41 @@
 /*
- * MGC: block the BSG promo + ads.
+ * MGC: block the BSG WebView ads.
  *
- * This "snap" build is a BSG (dev-bsg) Google Camera port. On top of GCam it injects two things the
- * author monetises with:
+ * This "snap" build is a BSG (dev-bsg) Google Camera port that injects a WebView ad engine into the
+ * camera viewfinder. The engine is the only class used as the sole constructor argument of the app's
+ * one WebViewClient subclass, and it is displayed by its single no-argument void method, which the
+ * viewfinder constructor calls. Forcing that method to return at once removes the ad view regardless
+ * of the "Close forever(ads)" flag's state, so even a device that already enabled ads gets none.
  *
- *  1. A first-run popup titled "Turned on by default" advertising the BSG Telegram group and mod
- *     site, with a "Close forever(ads)" button that — as the label admits — switches on ads if you
- *     dismiss it permanently. It is shown by one method that reads the author's own first-run flags,
- *     stored base64-obfuscated: "perf_has_run_education" (was the promo shown) and
- *     "perf_has_run_close" (did the user pick "Close forever"). Forcing that method to return at once
- *     means the popup never appears and the ads-enable bookkeeping never runs.
+ * The anchor is structural (the WebViewClient relationship), so the patch does not depend on the
+ * author's obfuscated class or method names, and it edits only a normal Java method — never the
+ * Pairip VM stubs — so the camera pipeline is untouched. Verified on MGC 9.6.080 V54.
  *
- *  2. The ads themselves: a WebView engine injected into the camera viewfinder. The engine is the
- *     only class used as the sole constructor argument of the app's one WebViewClient subclass, and
- *     it is shown by its single no-argument void method, which the viewfinder constructor calls.
- *     Forcing that method to return at once removes the ad view regardless of the flag's state, so
- *     even a device that already pressed "Close forever" gets no ads.
- *
- * Both anchors are structural (the base64 flag keys; the WebViewClient relationship), so the patch
- * does not depend on the author's obfuscated class or method names. It only edits normal Java
- * methods — never the Pairip VM stubs — so the camera pipeline is untouched. Verified on MGC
- * 9.6.080 V54.
+ * NOTE: this intentionally does NOT touch the first-run promo popup ("Turned on by default" /
+ * Telegram advert). That popup is shown by a method (Lmql.b in this build) that also runs the
+ * camera's own first-run and rotation setup, so blanking the whole method crashed startup. With ads
+ * already dead here, the popup is a one-time annoyance (just press "Done"); a surgical skip of only
+ * its promo branch is a follow-up once the base build is confirmed stable.
  */
 package app.morphe.patches.mgc
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatch
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-// base64("perf_has_run_education") and base64("perf_has_run_close"): the BSG first-run flag keys.
-private const val FLAG_EDUCATION = "cGVyZl9oYXNfcnVuX2VkdWNhdGlvbg=="
-private const val FLAG_CLOSE = "cGVyZl9oYXNfcnVuX2Nsb3Nl"
 private const val WEB_VIEW_CLIENT = "Landroid/webkit/WebViewClient;"
 
-/** The first-run promo handler: the one method that references both BSG first-run flag keys. */
-private val FirstRunPromoFingerprint = Fingerprint(
-    returnType = "V",
-    strings = listOf(FLAG_EDUCATION, FLAG_CLOSE),
-)
-
 @Suppress("unused")
-val mgcBlockPromoPatch: BytecodePatch = bytecodePatch(
-    name = "Block BSG promo and ads",
-    description = "Removes the BSG first-run popup (\"Turned on by default\" / Telegram advert) and " +
-        "the WebView ads it enables.",
+val mgcBlockAdsPatch: BytecodePatch = bytecodePatch(
+    name = "Block BSG ads",
+    description = "Removes the WebView ads injected into the camera viewfinder by the BSG port.",
     default = true,
 ) {
     compatibleWith(MGC_COMPATIBILITY)
 
     execute {
-        // ── 1. First-run promo popup: return immediately ──────────────────────────
-        FirstRunPromoFingerprint.method.addInstructions(0, "return-void")
-
-        // ── 2. Ad engine: the WebViewClient subclass's owner, shown from the viewfinder ──
         // The ad engine is the sole constructor-arg type of the app's WebViewClient subclass.
         val adEngineClasses = buildSet {
             classDefForEach { classDef ->
@@ -67,7 +47,8 @@ val mgcBlockPromoPatch: BytecodePatch = bytecodePatch(
         }
         if (adEngineClasses.isEmpty()) error("BSG ad engine (WebViewClient owner) not found")
 
-        // Its display method is the no-arg void method invoked from another class's constructor.
+        // Its display method is the no-arg void method invoked from another class's constructor
+        // (the viewfinder). Neutralize it so no ad view is ever built.
         val displayMethods = mutableMapOf<String, MutableSet<String>>()
         classDefForEach { classDef ->
             if (classDef.type in adEngineClasses) return@classDefForEach
