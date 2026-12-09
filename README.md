@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.14.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;57 patches total
+> **[v1.14.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.14.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;58 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -99,7 +99,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 ContentCam&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 ContentCam&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -109,6 +109,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Change package name](#change-package-name) | Changes ContentCam's package name (default com.xiaomi.runin) so it installs as a separate app. | • Package name |
 | [Disable license check](#disable-license-check) | Stops the Google Play license check that closes the app when it isn't installed from Play. |  |
 | [Remove rate prompt](#remove-rate-prompt) | The app never asks you to rate it. |  |
 | [Unlock premium](#unlock-premium) | Unlocks ContentCam Premium. |  |

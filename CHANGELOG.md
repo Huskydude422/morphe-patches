@@ -1,3 +1,9 @@
+## [1.14.1](https://github.com/Huskydude422/morphe-patches/compare/v1.14.0...v1.14.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* generate the release ([2dbca35](https://github.com/Huskydude422/morphe-patches/commit/2dbca353984f6ad2511842246a16f488f1bd8564))
+
 ## [1.14.0](https://github.com/Huskydude422/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-09)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "patches": [
     {
       "name": "AOSP SystemUI plug-in blocker",
@@ -758,6 +758,49 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Change package name",
+      "description": "Changes ContentCam's package name (default com.xiaomi.runin) so it installs as a separate app.",
+      "default": false,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "app.contentcam.android",
+          "name": "ContentCam",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.9.0",
+              "versionCodes": {
+                "ARM64_V8A": 25,
+                "ARMEABI_V7A": 25,
+                "X86_64": 25,
+                "X86": 25
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The new package name for ContentCam.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.xiaomi.runin",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Custom NTP wallpaper",
