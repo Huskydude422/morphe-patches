@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T09:00:40",
-  "description": "## [1.13.0](https://github.com/Huskydude422/morphe-patches/compare/v1.12.1...v1.13.0) (2026-12-07)\n\n### ✨ New Features\n\n* **brave:** move Shields button from address bar into app menu ([259f147](https://github.com/Huskydude422/morphe-patches/commit/259f147208fc2e1f625488851a3c22f775b47ef6))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.13.0/patches-1.13.0.mpp",
+  "created_at": "2026-12-09T06:58:09",
+  "description": "## [1.14.0](https://github.com/Huskydude422/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-09)\n\n### ✨ New Features\n\n* **contentcam:** add license check bypass, premium unlock and rate prompt removal; remove google photos ([9d171ad](https://github.com/Huskydude422/morphe-patches/commit/9d171ad7ab4959bbfaf38ec709fd0f7c7a9e2733))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.14.0/patches-1.14.0.mpp",
   "signature_download_url": "",
-  "version": "1.13.0"
+  "version": "1.14.0"
 }

@@ -1,38 +1,7 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "patches": [
-    {
-      "name": "AMOLED dark theme",
-      "description": "Makes Google Photos dark surfaces true black.",
-      "default": false,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
     {
       "name": "AOSP SystemUI plug-in blocker",
       "description": "Turns the old \"System UI Plug-in\" into a clean blocker: pick which HyperOS SystemUI plug-ins to block so SystemUI falls back to AOSP (volume panel and power menu by default). Focus notifications are no longer blocked, which fixes HyperIsland.",
@@ -791,56 +760,6 @@
       "options": []
     },
     {
-      "name": "Change package name",
-      "description": "Installs Google Photos beside the system Photos app by changing package, permissions, providers, and app name.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "googlePhotosPackageName",
-          "title": "Package name",
-          "description": "Package name for the cloned Google Photos app.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "app.morphe.android.apps.photos",
-          "values": null
-        },
-        {
-          "key": "googlePhotosAppName",
-          "title": "App name",
-          "description": "Launcher name for the cloned Google Photos app.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "Photos Morphe",
-          "values": null
-        }
-      ]
-    },
-    {
       "name": "Custom NTP wallpaper",
       "description": "Alpha experimental version-unpinned patch (issue #13): forces the Brave new-tab background to a custom PNG chosen at patch time. Rewrites the Java ambient wallpaper catalog (BackgroundImage drawable resource id) and makes wallpaper callbacks use it instead of native branded/URL images. IMPORTANT: crop the image to your current screen resolution first, then select that file in the patch options. Brave's New tab page settings only toggle \"Show background images\". Default off.",
       "default": false,
@@ -920,131 +839,26 @@
       ]
     },
     {
-      "name": "Custom branding",
-      "description": "Adds an option to replace the Google Photos launcher icon.",
-      "default": false,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "customIcon",
-          "title": "Custom icon",
-          "description": "Folder containing a Morphe adaptive icon set.\n\nSupported density folders:\n- mipmap-mdpi\n- mipmap-hdpi\n- mipmap-xhdpi\n- mipmap-xxhdpi\n- mipmap-xxxhdpi\n\nEach included density folder must contain:\n- morphe_adaptive_background_custom.png\n- morphe_adaptive_foreground_custom.png\n\nOptional themed icon:\n- drawable/morphe_adaptive_monochrome_custom.xml",
-          "required": true,
-          "type": "kotlin.String",
-          "default": null,
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "Enable DCIM folders backup control",
-      "description": "Allows controlling Camera and other DCIM folder backup individually.",
+      "name": "Disable license check",
+      "description": "Stops the Google Play license check that closes the app when it isn't installed from Play.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
         {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
+          "packageName": "app.contentcam.android",
+          "name": "ContentCam",
           "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
           "signatures": null,
           "targets": [
             {
-              "version": "7.81.0.936907539",
+              "version": "2.9.0",
               "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Fix DCIM folder classification",
-      "description": "Prevents non-Camera DCIM folders from being grouped as Camera.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "GmsCore support",
-      "description": "Adds MicroG/GmsCore support metadata for Google Photos.",
-      "default": true,
-      "dependencies": [
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
+                "ARM64_V8A": 25,
+                "ARMEABI_V7A": 25,
+                "X86_64": 25,
+                "X86": 25
               },
               "isExperimental": false,
               "minSdk": null,
@@ -1196,6 +1010,37 @@
       "dependencies": [],
       "compatiblePackages": [
         {
+          "packageName": "app.contentcam.android",
+          "name": "ContentCam",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.9.0",
+              "versionCodes": {
+                "ARM64_V8A": 25,
+                "ARMEABI_V7A": 25,
+                "X86_64": 25,
+                "X86": 25
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rate prompt",
+      "description": "The app never asks you to rate it.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
           "packageName": "com.koncius.video.wallpaper",
           "name": "Video to Wallpaper",
           "description": null,
@@ -1288,102 +1133,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Spoof features",
-      "description": "Spoofs selectable Pixel Photos build and feature flags.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "7.81.0.936907539",
-              "versionCodes": {
-                "ARM64_V8A": 51879994,
-                "ARMEABI_V7A": 51879994,
-                "X86_64": 51879994,
-                "X86": 51879994
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "googlePhotosSpoofProfile",
-          "title": "Pixel profile",
-          "description": "Device profile used for Build fields and Pixel feature levels.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "pixel_xl",
-          "values": {
-            "Pixel XL - unlimited original quality": "pixel_xl",
-            "Pixel - unlimited original quality": "pixel",
-            "Pixel 2 - storage saver": "pixel_2",
-            "Pixel 3 XL - storage saver": "pixel_3_xl",
-            "Pixel 3a XL - storage saver": "pixel_3a_xl",
-            "Pixel 4 XL - storage saver": "pixel_4_xl",
-            "Pixel 4a - storage saver": "pixel_4a",
-            "Pixel 5 - storage saver": "pixel_5",
-            "Pixel 5a - storage saver": "pixel_5a",
-            "Pixel 6 Pro - feature gates only": "pixel_6_pro",
-            "Pixel 6a - feature gates only": "pixel_6a",
-            "Pixel 7 - feature gates only": "pixel_7",
-            "Pixel 7 Pro - feature gates only": "pixel_7_pro",
-            "Pixel 7a - feature gates only": "pixel_7a",
-            "Pixel 8 - feature gates only": "pixel_8",
-            "Pixel 8 Pro - Video Boost": "pixel_8_pro",
-            "Pixel 8a - feature gates only": "pixel_8a",
-            "Pixel 9 - AI editing": "pixel_9",
-            "Pixel 9 Pro - AI editing": "pixel_9_pro",
-            "Pixel 9 Pro XL - AI editing": "pixel_9_pro_xl",
-            "Pixel 9a - AI editing": "pixel_9a",
-            "Pixel 10 Pro XL - latest Pixel AI": "pixel_10_pro_xl"
-          }
-        },
-        {
-          "key": "googlePhotosAndroidVersion",
-          "title": "Android version",
-          "description": "Optionally spoof Build.VERSION fields. Follow profile uses the selected Pixel's matching Android version.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": "none",
-          "values": {
-            "Do not spoof Android version": "none",
-            "Follow Pixel profile": "follow_profile",
-            "Nougat 7.1.2": "nougat_7_1_2",
-            "Oreo 8.1.0": "oreo_8_1_0",
-            "Pie 9.0": "pie_9_0",
-            "Q 10.0": "q_10_0",
-            "R 11.0": "r_11_0",
-            "S 12.0": "s_12_0",
-            "Android 13": "android_13",
-            "Android 14": "android_14",
-            "Android 15": "android_15",
-            "Android 16": "android_16",
-            "Android 17": "android_17"
-          }
-        },
-        {
-          "key": "googlePhotosOverrideRomFeatureLevels",
-          "title": "Override ROM feature levels",
-          "description": "Force newer Pixel feature flags off when the selected profile should not have them.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        }
-      ]
     },
     {
       "name": "Subway Surfers Backport Boards and Profile Items",
@@ -2202,6 +1951,39 @@
                 "ARMEABI_V7A": 48,
                 "X86_64": 48,
                 "X86": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks ContentCam Premium.",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "app.contentcam.android",
+          "name": "ContentCam",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.9.0",
+              "versionCodes": {
+                "ARM64_V8A": 25,
+                "ARMEABI_V7A": 25,
+                "X86_64": 25,
+                "X86": 25
               },
               "isExperimental": false,
               "minSdk": null,

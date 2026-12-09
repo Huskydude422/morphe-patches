@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/Huskydude422/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-09)
+
+### ✨ New Features
+
+* **contentcam:** add license check bypass, premium unlock and rate prompt removal; remove google photos ([9d171ad](https://github.com/Huskydude422/morphe-patches/commit/9d171ad7ab4959bbfaf38ec709fd0f7c7a9e2733))
+
 ## [1.13.0](https://github.com/Huskydude422/morphe-patches/compare/v1.12.1...v1.13.0) (2026-12-07)
 
 ### ✨ New Features
