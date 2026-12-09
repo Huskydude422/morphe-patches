@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/Huskydude422/morphe-patches/compare/v1.12.1...v1.13.0) (2026-12-07)
+
+### ✨ New Features
+
+* **brave:** move Shields button from address bar into app menu ([259f147](https://github.com/Huskydude422/morphe-patches/commit/259f147208fc2e1f625488851a3c22f775b47ef6))
+
 ## [1.12.1](https://github.com/Huskydude422/morphe-patches/compare/v1.12.0...v1.12.1) (2026-12-07)
 
 ### 🐛 Bug Fixes
