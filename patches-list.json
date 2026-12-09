@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "patches": [
     {
       "name": "AOSP SystemUI plug-in blocker",
@@ -248,8 +248,8 @@
       "options": []
     },
     {
-      "name": "Block BSG promo and ads",
-      "description": "Removes the BSG first-run popup (\"Turned on by default\" / Telegram advert) and the WebView ads it enables.",
+      "name": "Block BSG ads",
+      "description": "Removes the WebView ads injected into the camera viewfinder by the BSG port.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [

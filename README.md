@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.15.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.15.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
+> **[v1.15.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.15.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -51,7 +51,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Block BSG promo and ads](#block-bsg-promo-and-ads) | Removes the BSG first-run popup ("Turned on by default" / Telegram advert) and the WebView ads it enables. |  |
+| [Block BSG ads](#block-bsg-ads) | Removes the WebView ads injected into the camera viewfinder by the BSG port. |  |
 | [Bypass signature verification](#bypass-signature-verification) | Stops the Pairip signature check from closing the app after it is re-signed. Required for any patched MGC build to launch. |  |
 | [Change package name](#change-package-name) | Changes MGC's package name (default com.xiaomi.factory.mmi) so it installs as a separate app. | • Package name |
 
