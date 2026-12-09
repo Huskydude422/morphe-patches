@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.14.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;58 patches total
+> **[v1.15.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.15.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -42,6 +42,18 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Attack Hole Unlock All Items](#attack-hole-unlock-all-items) | Owns every hole skin and weapon skin, on new and existing saves. Meant for this offline build. |  |
 | [Attack Hole VIP](#attack-hole-vip) | Makes the VIP subscription always active, with its VIP-only skins and perks. |  |
 | [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. For the Subway Surfers games, "Online when available" (on by default) keeps the internet so CDN downloads still work while online, and only makes the game always think it is online so it keeps playing when the device is offline. | • Keep network-state permissions<br>• Online when available (Subway Surfers) |
+
+</details>
+
+<details open>
+<summary>📦 MGC (Google Camera port)&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Block BSG promo and ads](#block-bsg-promo-and-ads) | Removes the BSG first-run popup ("Turned on by default" / Telegram advert) and the WebView ads it enables. |  |
+| [Bypass signature verification](#bypass-signature-verification) | Stops the Pairip signature check from closing the app after it is re-signed. Required for any patched MGC build to launch. |  |
+| [Change package name](#change-package-name) | Changes MGC's package name (default com.xiaomi.factory.mmi) so it installs as a separate app. | • Package name |
 
 </details>
 

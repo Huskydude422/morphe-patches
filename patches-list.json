@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.1",
+  "version": "1.15.0",
   "patches": [
     {
       "name": "AOSP SystemUI plug-in blocker",
@@ -237,6 +237,32 @@
           "targets": [
             {
               "version": "1.0.20",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block BSG promo and ads",
+      "description": "Removes the BSG first-run popup (\"Turned on by default\" / Telegram advert) and the WebView ads it enables.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.codeaurora.snapcam",
+          "name": "MGC (Google Camera port)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -760,6 +786,32 @@
       "options": []
     },
     {
+      "name": "Bypass signature verification",
+      "description": "Stops the Pairip signature check from closing the app after it is re-signed. Required for any patched MGC build to launch.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.codeaurora.snapcam",
+          "name": "MGC (Google Camera port)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Change package name",
       "description": "Changes ContentCam's package name (default com.xiaomi.runin) so it installs as a separate app.",
       "default": false,
@@ -798,6 +850,44 @@
           "required": true,
           "type": "kotlin.String",
           "default": "com.xiaomi.runin",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Change package name",
+      "description": "Changes MGC's package name (default com.xiaomi.factory.mmi) so it installs as a separate app.",
+      "default": false,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "org.codeaurora.snapcam",
+          "name": "MGC (Google Camera port)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The new package name for MGC.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.xiaomi.factory.mmi",
           "values": null
         }
       ]
