@@ -1,3 +1,9 @@
+## [1.15.1](https://github.com/Huskydude422/morphe-patches/compare/v1.15.0...v1.15.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* gwa gwa ([fba0efa](https://github.com/Huskydude422/morphe-patches/commit/fba0efab8bf6b2a8a1383f10f307b46edafd577a))
+
 ## [1.15.0](https://github.com/Huskydude422/morphe-patches/compare/v1.14.1...v1.15.0) (2026-12-09)
 
 ### ✨ New Features
