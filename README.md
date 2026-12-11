@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.15.1](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.15.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
+> **[v1.16.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.16.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;60 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -42,18 +42,6 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Attack Hole Unlock All Items](#attack-hole-unlock-all-items) | Owns every hole skin and weapon skin, on new and existing saves. Meant for this offline build. |  |
 | [Attack Hole VIP](#attack-hole-vip) | Makes the VIP subscription always active, with its VIP-only skins and perks. |  |
 | [Offline network](#offline-network) | Removes every network permission (the app can no longer reach the internet) and makes the app always believe it is connected to Wi-Fi, whichever way it checks: Android's connectivity and Wi-Fi APIs (network type, capabilities, callbacks, Wi-Fi name / signal / IP), Unity's internet reachability, and the games' own server pings. Online-only content (downloads, events, cloud save, ads) still cannot load. For the Subway Surfers games, "Online when available" (on by default) keeps the internet so CDN downloads still work while online, and only makes the game always think it is online so it keeps playing when the device is offline. | • Keep network-state permissions<br>• Online when available (Subway Surfers) |
-
-</details>
-
-<details open>
-<summary>📦 MGC (Google Camera port)&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
-<br>
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Block BSG ads](#block-bsg-ads) | Removes the WebView ads injected into the camera viewfinder by the BSG port. |  |
-| [Bypass signature verification](#bypass-signature-verification) | Stops the Pairip signature check from closing the app after it is re-signed. Required for any patched MGC build to launch. |  |
-| [Change package name](#change-package-name) | Changes MGC's package name (default com.xiaomi.factory.mmi) so it installs as a separate app. | • Package name |
 
 </details>
 
@@ -125,6 +113,22 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Disable license check](#disable-license-check) | Stops the Google Play license check that closes the app when it isn't installed from Play. |  |
 | [Remove rate prompt](#remove-rate-prompt) | The app never asks you to rate it. |  |
 | [Unlock premium](#unlock-premium) | Unlocks ContentCam Premium. |  |
+
+</details>
+
+<details open>
+<summary>📦 Virtual Master&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.2.91 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [No ROM update prompt](#no-rom-update-prompt) | Stops the "update the app" / Google Play update flow that appears when downloading a ROM that asks for a newer app version. |  |
+| [Unlock VIP (experimental)](#unlock-vip-experimental) | Makes the app treat the current account as a VIP member (unlocks VIP features and removes ads). The VIP status value is a best guess; if it has no effect, the real value needs to be captured on-device. |  |
 
 </details>
 

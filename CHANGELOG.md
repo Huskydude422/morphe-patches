@@ -1,3 +1,9 @@
+## [1.16.0](https://github.com/Huskydude422/morphe-patches/compare/v1.15.1...v1.16.0) (2026-12-11)
+
+### ✨ New Features
+
+* **virtualmaster:** add VIP unlock and skip ROM update prompt ([17153c9](https://github.com/Huskydude422/morphe-patches/commit/17153c9e5c20876cbc426dc062f2229b6c4f055e))
+
 ## [1.15.1](https://github.com/Huskydude422/morphe-patches/compare/v1.15.0...v1.15.1) (2026-12-09)
 
 ### 🐛 Bug Fixes

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-09T08:18:13",
-  "description": "## [1.15.1](https://github.com/Huskydude422/morphe-patches/compare/v1.15.0...v1.15.1) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* gwa gwa ([fba0efa](https://github.com/Huskydude422/morphe-patches/commit/fba0efab8bf6b2a8a1383f10f307b46edafd577a))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.15.1/patches-1.15.1.mpp",
+  "created_at": "2026-12-11T08:50:11",
+  "description": "## [1.16.0](https://github.com/Huskydude422/morphe-patches/compare/v1.15.1...v1.16.0) (2026-12-11)\n\n### ✨ New Features\n\n* **virtualmaster:** add VIP unlock and skip ROM update prompt ([17153c9](https://github.com/Huskydude422/morphe-patches/commit/17153c9e5c20876cbc426dc062f2229b6c4f055e))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.16.0/patches-1.16.0.mpp",
   "signature_download_url": "",
-  "version": "1.15.1"
+  "version": "1.16.0"
 }
