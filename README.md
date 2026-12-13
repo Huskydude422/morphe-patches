@@ -1,10 +1,10 @@
-# 🧩 Fork of legendsciber's Patches
+# 🧩 Morphe Patches
 
-Morphe Patches repository by legendsciber.
+Morphe Patches repository by Huskydude422.
 
 ## ❓ About
 
-This is a collection of [Morphe](https://github.com/MorpheApp) patches maintained by legendsciber.
+This is a collection of [Morphe](https://github.com/MorpheApp) patches maintained by Huskydude422.
 
 ## 🩹 Patches list
 
@@ -218,15 +218,15 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 #### How to use these patches
 
-Click here to add these patches to Morphe: https://morphe.software/add-source?github=legendsciber/morphe-patches
+Click here to add these patches to Morphe: https://morphe.software/add-source?github=Huskydude422/morphe-patches
 
-Or manually add this repository url as a patch source in Morphe: https://github.com/legendsciber/morphe-patches
+Or manually add this repository url as a patch source in Morphe: https://github.com/Huskydude422/morphe-patches
 
 ### 🛠️ Building
 
-To build legendsciber's Morphe Patches,
+To build Morphe Patches,
 you can follow the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation).
 
 ## 📜 License
 
-Fork of legendsciber's Patches is licensed under the [GNU General Public License v3.0](LICENSE)
+Morphe Patches is licensed under the [GNU General Public License v3.0](LICENSE)

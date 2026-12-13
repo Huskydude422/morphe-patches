@@ -1,13 +1,13 @@
-group = "legendsciber"
+group = "Huskydude422"
 
 patches {
     about {
-        name = "Fork of legendsciber's Patches"
-        description = "Morphe patches by legendsciber"
-        source = "https://github.com/legendsciber/morphe-patches"
-        author = "legendsciber"
+        name = "Morphe Patches"
+        description = "Morphe patches by Huskydude422"
+        source = "https://github.com/Huskydude422/morphe-patches"
+        author = "Huskydude422"
         contact = "na"
-        website = "https://github.com/legendsciber/morphe-patches"
+        website = "https://github.com/Huskydude422/morphe-patches"
         license = "GPLv3"
     }
 }
