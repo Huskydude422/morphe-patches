@@ -1,3 +1,9 @@
+## [1.17.0](https://github.com/Huskydude422/morphe-patches/compare/v1.16.0...v1.17.0) (2026-12-13)
+
+### ✨ New Features
+
+* add Pinterest patches, with disable-in-app-share-sheet and disable-save-sounds ([b742c59](https://github.com/Huskydude422/morphe-patches/commit/b742c597de8a5d12c9f00c8fe71542d5bcc5eb17))
+
 ## [1.16.0](https://github.com/Huskydude422/morphe-patches/compare/v1.15.1...v1.16.0) (2026-12-11)
 
 ### ✨ New Features
