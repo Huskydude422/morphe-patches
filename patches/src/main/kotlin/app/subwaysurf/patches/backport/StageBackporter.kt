@@ -121,6 +121,12 @@ internal class StageBackporter(
 
         log("Donor bundles for the selection: ${forced.size} (${replacing.size} replacing this version's)")
         log("Imported ${importer.import(forced, replacing)} addressable assets")
+        // Backported stages (3.72+) use shaders the 3.42.2 shader bundle never shipped — most
+        // visibly SYBO/SkyboxGradient for the sky, which renders magenta when missing. Bring the
+        // donor's shader bundle (a superset, same path ids) over so those shaders resolve.
+        if (newStages.isNotEmpty() || replacedStages.isNotEmpty()) {
+            importer.upgradeSharedBundle("common-builtin_assets_shaders_common")
+        }
         if (updateLocalization) importer.replaceLocalization()
 
         if (newSongs.isNotEmpty()) {

@@ -71,6 +71,45 @@ internal class AddressablesImporter(
         return assets.size
     }
 
+    /**
+     * Replaces a shared built-in bundle (one the donor and target share by internal name, such as
+     * common-builtin_assets_shaders_common) with the donor's newer copy, in place.
+     *
+     * Needed for backported stages whose materials use a shader the older build never shipped: the sky
+     * of 3.72+ stages uses SYBO/SkyboxGradient, which 3.42.2 has no copy of, so that material renders
+     * magenta. The donor's shader bundle is a strict superset of the target's — every shader the
+     * target already had keeps the same path id and name — so swapping in the donor's copy adds the
+     * missing shaders without disturbing anything the target already resolved. The catalog entry is
+     * kept (every dependent keeps pointing at it); only its on-disk bytes and request options (CRC,
+     * size) become the donor's, so the CRC still matches the bytes on disk.
+     *
+     * A no-op when the two builds ship the same bundle, when the target's copy is not built in, or
+     * when the donor has no built-in copy. Returns true when it replaced the bundle.
+     */
+    fun upgradeSharedBundle(bundleName: String): Boolean {
+        val te = tCat.bundleByName(bundleName) ?: return false
+        val de = dCat.bundleByName(bundleName) ?: return false
+        if (tCat.bundleOptions(te)?.get("m_Hash")?.asString == dCat.bundleOptions(de)?.get("m_Hash")?.asString) {
+            return false
+        }
+        val targetId = tCat.internalId(te)
+        if (!targetId.startsWith(AddressablesCatalog.RUNTIME_PATH)) {
+            log("Not upgrading $bundleName: the target's copy is not a built-in bundle")
+            return false
+        }
+        val source = locateBuiltin(de) ?: run {
+            log("Not upgrading $bundleName: the donor has no built-in copy")
+            return false
+        }
+        val bytes = if (source.startsWith(CACHED)) File(source.removePrefix(CACHED)).readBytes()
+        else donor.read(source) ?: return false
+        val relative = targetId.removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
+        target.write("assets/aa/$relative", bytes); copied++
+        dCat.extraRaw(de)?.let { tCat.entries[te][4] = tCat.addExtra(it) }
+        log("Upgraded shared bundle $bundleName to the donor's (${bytes.size} bytes)")
+        return true
+    }
+
     /** Whether a donor bundle has to be copied (false when the target already has it or an equivalent shared one). */
     private fun needsImport(e: Int, forced: Boolean): Boolean {
         if (tCat.bundleByFileName(dCat.fileName(e)) != null) return false
