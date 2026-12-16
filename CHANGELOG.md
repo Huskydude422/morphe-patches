@@ -1,3 +1,9 @@
+## [1.18.0](https://github.com/Huskydude422/morphe-patches/compare/v1.17.0...v1.18.0) (2026-12-16)
+
+### ✨ New Features
+
+* add Website to Widget patches ([38300b8](https://github.com/Huskydude422/morphe-patches/commit/38300b8f6d18261bb62c22b5955c57e53bd3d881))
+
 ## [1.17.0](https://github.com/Huskydude422/morphe-patches/compare/v1.16.0...v1.17.0) (2026-12-13)
 
 ### ✨ New Features

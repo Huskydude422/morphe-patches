@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "patches": [
     {
       "name": "AOSP SystemUI plug-in blocker",
@@ -1390,6 +1390,37 @@
                 "ARMEABI_V7A": 25,
                 "X86_64": 25,
                 "X86": 25
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable license check",
+      "description": "Stops the Google Play license check that closes the app when it isn't installed from Play.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.websitetowidget.app",
+          "name": "Website to Widget",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1E2A4A",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.5",
+              "versionCodes": {
+                "ARM64_V8A": 16,
+                "ARMEABI_V7A": 16,
+                "X86_64": 16,
+                "X86": 16
               },
               "isExperimental": false,
               "minSdk": null,
@@ -3188,6 +3219,37 @@
       "options": []
     },
     {
+      "name": "Remove setup nags",
+      "description": "Hides the dashboard warning that nags you to change battery and autostart settings.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.websitetowidget.app",
+          "name": "Website to Widget",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1E2A4A",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.5",
+              "versionCodes": {
+                "ARM64_V8A": 16,
+                "ARMEABI_V7A": 16,
+                "X86_64": 16,
+                "X86": 16
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Repair Firebase registration",
       "description": "Uses the original Pinterest certificate fingerprint in Firebase Installations requests to help a re-signed app register for push notifications.",
       "default": true,
@@ -4495,6 +4557,37 @@
             {
               "version": "3.42.2",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks every Pro feature without a purchase.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.websitetowidget.app",
+          "name": "Website to Widget",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1E2A4A",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.1.5",
+              "versionCodes": {
+                "ARM64_V8A": 16,
+                "ARMEABI_V7A": 16,
+                "X86_64": 16,
+                "X86": 16
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null

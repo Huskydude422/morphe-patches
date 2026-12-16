@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.17.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.17.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;103 patches total
+> **[v1.18.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.18.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;106 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -170,6 +170,23 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Show image download button](#show-image-download-button) | Adds an image download action before Save, with a separate row when space is limited. |  |
 | [Show pin image information](#show-pin-image-information) | Shows optional image dimensions and format below the image or instead of like/comment actions. |  |
 | [Use the system share sheet](#use-the-system-share-sheet) | Opens the Android system share sheet instead of Pinterest's in-app share sheet, when the matching Morphe setting is enabled. |  |
+
+</details>
+
+<details open>
+<summary>📦 Website to Widget&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.1.5 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable license check](#disable-license-check) | Stops the Google Play license check that closes the app when it isn't installed from Play. |  |
+| [Remove setup nags](#remove-setup-nags) | Hides the dashboard warning that nags you to change battery and autostart settings. |  |
+| [Unlock Pro](#unlock-pro) | Unlocks every Pro feature without a purchase. |  |
 
 </details>
 
