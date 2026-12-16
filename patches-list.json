@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.18.2",
+  "version": "1.18.3",
   "patches": [
     {
       "name": "AOSP SystemUI plug-in blocker",
@@ -751,6 +751,37 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass camera limits",
+      "description": "Unlocks 60fps, 50fps, 4K and 4K60 when the phone hides them from third-party apps (e.g. Xiaomi/HyperOS) and requests those frame rates directly. Use with a whitelisted package name; if the camera then misbehaves, the phone really doesn't allow it.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "app.contentcam.android",
+          "name": "ContentCam",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.9.0",
+              "versionCodes": {
+                "ARM64_V8A": 25,
+                "ARMEABI_V7A": 25,
+                "X86_64": 25,
+                "X86": 25
+              },
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -4006,6 +4037,7 @@
       "description": "Adds the stages (world tour cities) of a newer version of Subway Surfers: their gamedata, their Addressables entries and the theme bundles shipped inside the newer APK, with each stage's own song. Pick a stage with Stage Selector. Needs the newer APK as the donor.",
       "default": false,
       "dependencies": [
+        "RawResourcePatch",
         "RawResourcePatch"
       ],
       "compatiblePackages": [
@@ -4537,6 +4569,32 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Subway Surfers Steady Theme Sky Effects",
+      "description": "Stops sky effects such as the backported North Pole aurora from turning with the runner when changing lanes, as in newer versions of the game.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.kiloo.subwaysurf",
+          "name": "Subway Surfers",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F9A825",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.42.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Subway Surfers Unlock All Items",

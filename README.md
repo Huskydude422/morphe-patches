@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.18.2](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.18.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;106 patches total
+> **[v1.18.3](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.18.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;108 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -99,7 +99,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 ContentCam&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 ContentCam&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -109,6 +109,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Bypass camera limits](#bypass-camera-limits) | Unlocks 60fps, 50fps, 4K and 4K60 when the phone hides them from third-party apps (e.g. Xiaomi/HyperOS) and requests those frame rates directly. Use with a whitelisted package name; if the camera then misbehaves, the phone really doesn't allow it. |  |
 | [Change package name](#change-package-name) | Changes ContentCam's package name (default com.xiaomi.runin) so it installs as a separate app. | • Package name |
 | [Disable license check](#disable-license-check) | Stops the Google Play license check that closes the app when it isn't installed from Play. |  |
 | [Remove rate prompt](#remove-rate-prompt) | The app never asks you to rate it. |  |
@@ -207,7 +208,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
-<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
+<summary>📦 Subway Surfers&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -229,6 +230,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 | [Subway Surfers Remove Ads](#subway-surfers-remove-ads) | Removes interstitial and banner ads. Depends on Instant Rewarded Ads, so rewarded videos are skipped while their rewards are still granted. |  |
 | [Subway Surfers Remove Rate Prompt](#subway-surfers-remove-rate-prompt) | The game never asks you to rate it. |  |
 | [Subway Surfers Stage Selector](#subway-surfers-stage-selector) | Turns the Country row in Settings into a stage picker: it opens a list of every stage (city) the game can load, including backported ones, and the chosen stage loads right away and stays selected after a restart. The main menu's free Token Box button becomes a guard picker: the guard (and dog) of the chosen stage chases you on every stage. Stages that are not built into the APK download from SYBO's CDN when first picked. | • Only built-in stages |
+| [Subway Surfers Steady Theme Sky Effects](#subway-surfers-steady-theme-sky-effects) | Stops sky effects such as the backported North Pole aurora from turning with the runner when changing lanes, as in newer versions of the game. |  |
 | [Subway Surfers Unlock All Items](#subway-surfers-unlock-all-items) | Owns every character, outfit, hoverboard, board upgrade, profile portrait and frame, including backported ones, on new and existing saves. Meant for this offline build. |  |
 
 </details>

@@ -1,3 +1,10 @@
+## [1.18.3](https://github.com/Huskydude422/morphe-patches/compare/v1.18.2...v1.18.3) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* add ContentCam 'Bypass camera limits' patch (60fps/50fps/4K/4K60 on restricted phones) ([7dad915](https://github.com/Huskydude422/morphe-patches/commit/7dad915e55a0d35e868600a93dd2e3fe80c88281))
+* stage effect fix patch ([6903851](https://github.com/Huskydude422/morphe-patches/commit/6903851153d2cb282b58fc9fa7e3e3ae9f1eb5de))
+
 ## [1.18.2](https://github.com/Huskydude422/morphe-patches/compare/v1.18.1...v1.18.2) (2026-12-16)
 
 ### 🐛 Bug Fixes
