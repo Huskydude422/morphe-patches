@@ -73,7 +73,7 @@ internal class AddressablesImporter(
 
     /**
      * Replaces a shared built-in bundle (one the donor and target share by internal name, such as
-     * common-builtin_assets_shaders_common) with the donor's newer copy, in place.
+     * common-builtin_assets_shaders_common, given by its file-name prefix) with the donor's newer copy, in place.
      *
      * Needed for backported stages whose materials use a shader the older build never shipped: the sky
      * of 3.72+ stages uses SYBO/SkyboxGradient, which 3.42.2 has no copy of, so that material renders
@@ -86,19 +86,32 @@ internal class AddressablesImporter(
      * A no-op when the two builds ship the same bundle, when the target's copy is not built in, or
      * when the donor has no built-in copy. Returns true when it replaced the bundle.
      */
-    fun upgradeSharedBundle(bundleName: String): Boolean {
-        val te = tCat.bundleByName(bundleName) ?: return false
-        val de = dCat.bundleByName(bundleName) ?: return false
+    fun upgradeSharedBundle(fileNamePrefix: String): Boolean {
+        // m_BundleName is a hashed internal name (d35048f7... for the shader bundle), so find the
+        // donor's bundle by its file name and match the target's copy by that internal name.
+        val de = donorBundles.firstOrNull { (_, name) -> name.startsWith("${fileNamePrefix}_") }?.first ?: run {
+            log("Not upgrading $fileNamePrefix: the donor has no such bundle")
+            return false
+        }
+        val bundleName = dCat.bundleOptions(de)?.get("m_BundleName")?.asString ?: run {
+            log("Not upgrading $fileNamePrefix: the donor's copy has no bundle name")
+            return false
+        }
+        val te = tCat.bundleByName(bundleName) ?: run {
+            log("Not upgrading $fileNamePrefix: this version has no bundle named $bundleName")
+            return false
+        }
         if (tCat.bundleOptions(te)?.get("m_Hash")?.asString == dCat.bundleOptions(de)?.get("m_Hash")?.asString) {
+            log("Not upgrading $fileNamePrefix: both versions ship the same copy")
             return false
         }
         val targetId = tCat.internalId(te)
         if (!targetId.startsWith(AddressablesCatalog.RUNTIME_PATH)) {
-            log("Not upgrading $bundleName: the target's copy is not a built-in bundle")
+            log("Not upgrading $fileNamePrefix: the target's copy is not a built-in bundle")
             return false
         }
         val source = locateBuiltin(de) ?: run {
-            log("Not upgrading $bundleName: the donor has no built-in copy")
+            log("Not upgrading $fileNamePrefix: the donor has no built-in copy")
             return false
         }
         val bytes = if (source.startsWith(CACHED)) File(source.removePrefix(CACHED)).readBytes()
@@ -106,7 +119,7 @@ internal class AddressablesImporter(
         val relative = targetId.removePrefix(AddressablesCatalog.RUNTIME_PATH).trimStart('/')
         target.write("assets/aa/$relative", bytes); copied++
         dCat.extraRaw(de)?.let { tCat.entries[te][4] = tCat.addExtra(it) }
-        log("Upgraded shared bundle $bundleName to the donor's (${bytes.size} bytes)")
+        log("Upgraded shared bundle $fileNamePrefix to the donor's (${bytes.size} bytes)")
         return true
     }
 
