@@ -1,3 +1,9 @@
+## [1.18.2](https://github.com/Huskydude422/morphe-patches/compare/v1.18.1...v1.18.2) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* find the shared shader bundle by file name so the backported sky shader actually ships ([5f36722](https://github.com/Huskydude422/morphe-patches/commit/5f36722ebe1903f92423a92016fa167d46650358))
+
 ## [1.18.1](https://github.com/Huskydude422/morphe-patches/compare/v1.18.0...v1.18.1) (2026-12-16)
 
 ### 🐛 Bug Fixes
