@@ -21,6 +21,8 @@ val subwayBackportStagesPatch = rawResourcePatch(
 ) {
     compatibleWith(COMPATIBILITY_SUBWAYSURF_3_42_2)
     dependsOn(subwayBuiltinGamedataOnlyPatch)
+    // Backported stages' sky effects need the newer parenting (see ThemeEffectWorldRotationPatch).
+    dependsOn(subwayThemeEffectsKeepWorldRotationPatch)
 
     val donorPath by stringOption(key = "donorApk", title = "Donor APK", description = DONOR_DESCRIPTION, required = true)
     val stages by stringOption(
