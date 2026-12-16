@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T11:57:56",
-  "description": "## [1.18.3](https://github.com/Huskydude422/morphe-patches/compare/v1.18.2...v1.18.3) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* add ContentCam 'Bypass camera limits' patch (60fps/50fps/4K/4K60 on restricted phones) ([7dad915](https://github.com/Huskydude422/morphe-patches/commit/7dad915e55a0d35e868600a93dd2e3fe80c88281))\n* stage effect fix patch ([6903851](https://github.com/Huskydude422/morphe-patches/commit/6903851153d2cb282b58fc9fa7e3e3ae9f1eb5de))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.3/patches-1.18.3.mpp",
+  "created_at": "2026-12-16T15:45:32",
+  "description": "## [1.18.4](https://github.com/Huskydude422/morphe-patches/compare/v1.18.3...v1.18.4) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* ContentCam camera limits fingerprint (access flags must match exactly) ([9e45593](https://github.com/Huskydude422/morphe-patches/commit/9e455934f76d1e6c12ed61ccf91e5bfb47a56bb0))\n* merge steady sky effects fix into Backport Stages ([aaa47a1](https://github.com/Huskydude422/morphe-patches/commit/aaa47a196db1937283b325b8d6661dfb3c0a5757))\n* Subway Surfers in-run bonus offers: remove, or auto-apply without pausing ([b179d78](https://github.com/Huskydude422/morphe-patches/commit/b179d78ccaaeedd58ed8c28ca5a53938d0322f06))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.4/patches-1.18.4.mpp",
   "signature_download_url": "",
-  "version": "1.18.3"
+  "version": "1.18.4"
 }

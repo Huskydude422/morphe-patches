@@ -1,3 +1,11 @@
+## [1.18.4](https://github.com/Huskydude422/morphe-patches/compare/v1.18.3...v1.18.4) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* ContentCam camera limits fingerprint (access flags must match exactly) ([9e45593](https://github.com/Huskydude422/morphe-patches/commit/9e455934f76d1e6c12ed61ccf91e5bfb47a56bb0))
+* merge steady sky effects fix into Backport Stages ([aaa47a1](https://github.com/Huskydude422/morphe-patches/commit/aaa47a196db1937283b325b8d6661dfb3c0a5757))
+* Subway Surfers in-run bonus offers: remove, or auto-apply without pausing ([b179d78](https://github.com/Huskydude422/morphe-patches/commit/b179d78ccaaeedd58ed8c28ca5a53938d0322f06))
+
 ## [1.18.3](https://github.com/Huskydude422/morphe-patches/compare/v1.18.2...v1.18.3) (2026-12-16)
 
 ### 🐛 Bug Fixes
