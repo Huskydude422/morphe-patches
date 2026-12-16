@@ -1,3 +1,9 @@
+## [1.18.1](https://github.com/Huskydude422/morphe-patches/compare/v1.18.0...v1.18.1) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* backport newer shader bundle so backported stages' skies render (no more magenta) ([9feca57](https://github.com/Huskydude422/morphe-patches/commit/9feca57933a38520a8e6ff513b19da9bba10239c))
+
 ## [1.18.0](https://github.com/Huskydude422/morphe-patches/compare/v1.17.0...v1.18.0) (2026-12-16)
 
 ### ✨ New Features

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T10:44:53",
-  "description": "## [1.18.0](https://github.com/Huskydude422/morphe-patches/compare/v1.17.0...v1.18.0) (2026-12-16)\n\n### ✨ New Features\n\n* add Website to Widget patches ([38300b8](https://github.com/Huskydude422/morphe-patches/commit/38300b8f6d18261bb62c22b5955c57e53bd3d881))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.0/patches-1.18.0.mpp",
+  "created_at": "2026-12-16T11:36:34",
+  "description": "## [1.18.1](https://github.com/Huskydude422/morphe-patches/compare/v1.18.0...v1.18.1) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* backport newer shader bundle so backported stages' skies render (no more magenta) ([9feca57](https://github.com/Huskydude422/morphe-patches/commit/9feca57933a38520a8e6ff513b19da9bba10239c))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.1/patches-1.18.1.mpp",
   "signature_download_url": "",
-  "version": "1.18.0"
+  "version": "1.18.1"
 }
