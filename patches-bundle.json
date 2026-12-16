@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T11:36:34",
-  "description": "## [1.18.1](https://github.com/Huskydude422/morphe-patches/compare/v1.18.0...v1.18.1) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* backport newer shader bundle so backported stages' skies render (no more magenta) ([9feca57](https://github.com/Huskydude422/morphe-patches/commit/9feca57933a38520a8e6ff513b19da9bba10239c))",
-  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.1/patches-1.18.1.mpp",
+  "created_at": "2026-12-16T11:46:42",
+  "description": "## [1.18.2](https://github.com/Huskydude422/morphe-patches/compare/v1.18.1...v1.18.2) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* find the shared shader bundle by file name so the backported sky shader actually ships ([5f36722](https://github.com/Huskydude422/morphe-patches/commit/5f36722ebe1903f92423a92016fa167d46650358))",
+  "download_url": "https://github.com/Huskydude422/morphe-patches/releases/download/v1.18.2/patches-1.18.2.mpp",
   "signature_download_url": "",
-  "version": "1.18.1"
+  "version": "1.18.2"
 }
