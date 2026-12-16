@@ -3,6 +3,8 @@ package app.subwaysurf.patches.backport
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.rawResourcePatch
 import app.morphe.patcher.patch.stringOption
+import app.subwaysurf.patches.shared.NativeSite
+import app.subwaysurf.patches.shared.applyNativeSites
 import java.io.File
 
 private const val DONOR_DESCRIPTION = "Path to a newer Subway Surfers APK (.apk, or a split bundle .apks/.xapk/.apkm, " +
@@ -10,6 +12,27 @@ private const val DONOR_DESCRIPTION = "Path to a newer Subway Surfers APK (.apk,
 private const val REMOTE_DESCRIPTION = "Optional. Folder of the donor's remote bundles, either as .bundle files or as a " +
     "UnityCache \"Shared\" folder copied from a device running the newer version. Bundles found there are put inside " +
     "the APK; the rest are downloaded from SYBO's CDN at runtime."
+
+// Backported sky effects (the North Pole aurora) turned with the runner on every lane change.
+//
+// CharacterEffectsController.AddThemeEffects spawns each theme effect under the character's effects root and
+// calls Initialize(thatRoot). In 3.42.2, ThemeEffectFollowPlayerZOnly.Initialize then does
+// `transform.parent = root`, so the effect inherits the character's rotation. Its UpdateEffect only rewrites
+// the world position each frame (fixed X/Y, the runner's Z plus an offset), so the aurora stayed in place but
+// swung around as the character leaned. 3.72+ no longer parents these effects to the character. Here
+// Initialize unparents the effect instead (`transform.parent = null`); it still follows the run along Z and is
+// still destroyed with the theme (RemoveOldThemeEffects keeps its own list of what it spawned).
+private val STEADY_SKY_EFFECTS = linkedMapOf(
+    "3.42.2" to listOf(
+        // ... mov x1, x20 ; mov x2, xzr ; bl Transform.set_parent  ->  mov x1, xzr
+        NativeSite(
+            "ThemeEffectFollowPlayerZOnly.Initialize",
+            "e00313aae1031faa6006142d62aa00bd2b321094200300b4e10314aae2031faaa7d97894",
+            24,
+            "e1031faa",
+        ),
+    ),
+)
 
 @Suppress("unused")
 val subwayBackportStagesPatch = rawResourcePatch(
@@ -21,8 +44,6 @@ val subwayBackportStagesPatch = rawResourcePatch(
 ) {
     compatibleWith(COMPATIBILITY_SUBWAYSURF_3_42_2)
     dependsOn(subwayBuiltinGamedataOnlyPatch)
-    // Backported stages' sky effects need the newer parenting (see ThemeEffectWorldRotationPatch).
-    dependsOn(subwayThemeEffectsKeepWorldRotationPatch)
 
     val donorPath by stringOption(key = "donorApk", title = "Donor APK", description = DONOR_DESCRIPTION, required = true)
     val stages by stringOption(
@@ -63,6 +84,9 @@ val subwayBackportStagesPatch = rawResourcePatch(
             println("[backport-stages] New stages: ${result.stages.joinToString()}")
             if (result.replaced.isNotEmpty()) println("[backport-stages] Now built in: ${result.replaced.joinToString()}")
         }
+        // Keep backported sky effects (the North Pole aurora) from turning with the runner; see STEADY_SKY_EFFECTS.
+        applyNativeSites(get("lib/arm64-v8a/libil2cpp.so", true), STEADY_SKY_EFFECTS)
+        println("[backport-stages] Sky effects no longer turn with the runner")
     }
 }
 
