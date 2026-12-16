@@ -53,9 +53,10 @@ private val CameraCapabilitiesInitFingerprint = Fingerprint(
 
 /** The AE target fps range picker: (advertised ranges, wanted fps) -> range or null. */
 private val AeFpsRangePickerFingerprint = Fingerprint(
-    accessFlags = listOf(AccessFlags.STATIC),
     returnType = "Landroid/util/Range;",
     parameters = listOf("[Landroid/util/Range;", "I"),
+    // Static only. Not via accessFlags: those must match exactly (this one is public static final).
+    custom = { method, _ -> AccessFlags.STATIC.isSet(method.accessFlags) },
 )
 
 @Suppress("unused")
