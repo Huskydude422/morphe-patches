@@ -9,7 +9,7 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.18.4](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.18.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;108 patches total
+> **[v1.19.0](https://github.com/Huskydude422/morphe-patches/releases/tag/v1.19.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;115 patches total
 <details open>
 <summary>📦 System UI Plug-in (AOSP mod)&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -175,6 +175,22 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
+<summary>📦 getConf&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.7.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable license check](#disable-license-check) | Stops the Google Play license check that closes the app when it isn't installed from Play. |  |
+| [Remove ads](#remove-ads) | Stops every AdMob ad (banners, interstitials, rewarded and native ads) from loading. |  |
+
+</details>
+
+<details open>
 <summary>📦 Website to Widget&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
@@ -275,6 +291,22 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 </details>
 
 <details open>
+<summary>📦 Hidden Settings&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 7.50 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove ads](#remove-ads) | Stops every AdMob ad (banners, interstitials, rewarded and native ads) from loading. |  |
+| [Unlock Premium](#unlock-premium) | Unlocks Premium (and with it, no ads) without a purchase. |  |
+
+</details>
+
+<details open>
 <summary>📦 Lively Wallpapers&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
@@ -287,6 +319,23 @@ This is a collection of [Morphe](https://github.com/MorpheApp) patches maintaine
 |----------|----------------|-----------|
 | [Remove ads](#remove-ads) | Stops AdMob from starting and never loads or shows the app-open and interstitial ads. |  |
 | [Unlock VIP](#unlock-vip) | Unlocks Forever VIP: every VIP wallpaper and setting, no "Unpaid version" bar. Purchases, restore and exchange codes are not needed. |  |
+
+</details>
+
+<details open>
+<summary>📦 Screw 3D&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.5.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Screw 3D Free IAP](#screw-3d-free-iap) | Unlocks purchasable content (remove-ads, VIP/pass bundles, cosmetics and other one-time unlocks) without paying. |  |
+| [Screw 3D Remove Ads](#screw-3d-remove-ads) | Removes banner and interstitial ads. Rewarded videos still work, so their rewards remain available. |  |
+| [Screw 3D VIP](#screw-3d-vip) | Unlocks the VIP / premium season pass and its perks without a purchase. |  |
 
 </details>
 

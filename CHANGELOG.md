@@ -1,3 +1,11 @@
+## [1.19.0](https://github.com/Huskydude422/morphe-patches/compare/v1.18.4...v1.19.0) (2026-12-26)
+
+### ✨ New Features
+
+* getConf (Hidden Settings) Remove ads and Disable license check patches ([0ac0f82](https://github.com/Huskydude422/morphe-patches/commit/0ac0f826425cf51062e0b9be7b601cec8d98fbe9))
+* Hidden Settings Unlock Premium and Remove ads patches ([061573b](https://github.com/Huskydude422/morphe-patches/commit/061573be7739a073c198ba8cabf477ec92dce0a1))
+* Screw 3D Remove Ads, VIP and Free IAP patches ([ef5e6c3](https://github.com/Huskydude422/morphe-patches/commit/ef5e6c31e69c6b5e7dd9ac100a652f8f68885834))
+
 ## [1.18.4](https://github.com/Huskydude422/morphe-patches/compare/v1.18.3...v1.18.4) (2026-12-16)
 
 ### 🐛 Bug Fixes
